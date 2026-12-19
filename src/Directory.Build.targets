@@ -1,0 +1,16 @@
+<Project>
+    <!--
+      macOS Gatekeeper 会拒绝加载带 com.apple.quarantine 的 dylib（dlopen 报
+      "library load disallowed by system policy"，.NET 包装成 DllNotFoundException）。
+      BASS 原生库是从网络下载的，带隔离属性；MSBuild 复制文件时会连 xattr 一起复制，
+      导致"删掉 bin 重新构建后第一次运行必然加载失败"。
+      构建完成后再清一遍输出目录，保证每次都是干净文件。
+    -->
+    <Target Name="StripNativeQuarantine"
+            AfterTargets="CopyFilesToOutputDirectory"
+            Condition="$([MSBuild]::IsOSPlatform('OSX')) And Exists('$(OutDir)native')">
+        <Exec Command="xattr -c &quot;$(OutDir)native&quot;/*.dylib 2>/dev/null || true"
+              StandardOutputImportance="low"
+              StandardErrorImportance="low" />
+    </Target>
+</Project>

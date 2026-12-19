@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net11.0</TargetFrameworks>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>OCES.Resonance.Audio</RootNamespace>
+    </PropertyGroup>
+    
+    <ItemGroup>
+        <PackageReference Include="ManagedBass" Version="4.0.2"/>
+        <PackageReference Include="ManagedBass.Flac" Version="4.0.2"/>
+        <PackageReference Include="ManagedBass.Opus" Version="4.0.2"/>
+        <PackageReference Include="ManagedBass.Fx" Version="4.0.2"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+        <None Update="native/osx/*.dylib"
+              Link="native/%(Filename)%(Extension)"
+              CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+    <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+        <None Update="native/win-x64/*.dll"
+              Link="native/%(Filename)%(Extension)"
+              CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+</Project>

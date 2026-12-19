@@ -1,0 +1,141 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GUI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:converters="using:GUI.Converters"
+             xmlns:l10n="using:GUI.Converters"
+             xmlns:icons="using:GUI.Converters"
+             mc:Ignorable="d"
+             x:Class="GUI.Views.PlayerBarView"
+             x:DataType="vm:PlayerBarViewModel">
+    <Design.DataContext>
+        <vm:PlayerBarViewModel/>
+    </Design.DataContext>
+
+    <UserControl.Resources>
+        <converters:PositionFormatConverter x:Key="PosFmt"/>
+        <converters:DurationFormatConverter x:Key="DurFmt"/>
+    </UserControl.Resources>
+
+    <Border Padding="0" BorderBrush="{DynamicResource OutlineVariantBrush}"
+            BorderThickness="0,1,0,0" Background="{DynamicResource SurfaceContainerBrush}">
+
+        <Grid RowDefinitions="48,48">
+            <!-- 波形区（48px）：占位文字 + 轻量装饰 + 进度交互（点击/拖动 seek） -->
+            <Border Grid.Row="0" Background="{DynamicResource SurfaceContainerBrush}"
+                    BorderBrush="{DynamicResource OutlineVariantBrush}"
+                    BorderThickness="0,0,0,1">
+                <Grid Cursor="Hand" Background="Transparent"
+                      PointerPressed="OnWaveformPointerPressed"
+                      PointerMoved="OnWaveformPointerMoved"
+                      PointerReleased="OnWaveformPointerReleased">
+                    <!-- 进度条：Value/Maximum 自动计算已播区域比例 -->
+                    <ProgressBar Minimum="0"
+                                 Maximum="{Binding Duration}"
+                                 Value="{Binding CurrentPosition}"
+                                 IsHitTestVisible="False">
+                        <ProgressBar.Template>
+                            <ControlTemplate TargetType="ProgressBar">
+                                <Grid x:Name="PART_Track">
+                                    <!-- 波形线 -->
+                                    <Path IsHitTestVisible="False"
+                                          Data="M0,50 L5,40 L10,60 L15,30 L20,70 L25,45 L30,55 L35,20 L40,80 L45,40 L50,60 L55,35 L60,65 L65,45 L70,55 L75,10 L80,90 L85,40 L90,60 L95,45 L100,50"
+                                          Stretch="Fill" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1" Opacity="0.25"/>
+                                    <!-- 已播区域 + 播放头 -->
+                                    <Border x:Name="PART_Indicator" HorizontalAlignment="Left"
+                                            Background="{DynamicResource PrimaryPaleBrush}"
+                                            IsHitTestVisible="False">
+                                        <Border Width="1" HorizontalAlignment="Right"
+                                                Background="{DynamicResource PrimaryBrush}"/>
+                                    </Border>
+                                    <!-- 占位文字 -->
+                                    <TextBlock Text="{l10n:Localize WaveformPlaceholder}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               FontSize="12" FontFamily="{DynamicResource UiFontFamily}"
+                                               Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                               IsHitTestVisible="False"/>
+                                </Grid>
+                            </ControlTemplate>
+                        </ProgressBar.Template>
+                    </ProgressBar>
+                </Grid>
+            </Border>
+
+            <!-- Transport 控制（48px） -->
+            <Border Grid.Row="1" Padding="12,0">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+
+                    <!-- 播放控制：图标 + 圆形 primary 播放按钮（对齐 Mockup） -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button Content="{icons:Icon SkipPrev}" FontFamily="{icons:IconFont SkipPrev}" FontSize="20"
+                                Command="{Binding SkipPrevCommand}"
+                                Background="Transparent" BorderThickness="0" Padding="0"
+                                Width="32" Height="32" VerticalContentAlignment="Center" HorizontalContentAlignment="Right"
+                                Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+                        <Button Command="{Binding PlayPauseCommand}"
+                                Width="32" Height="32" Padding="0"
+                                CornerRadius="12" Background="{DynamicResource PrimaryBrush}"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                            <Grid>
+                                <TextBlock Text="{icons:Icon Play}" FontFamily="{icons:IconFont Play}"
+                                           FontSize="20" Foreground="{DynamicResource OnPrimaryBrush}"
+                                           IsVisible="{Binding !IsPlaying}"/>
+                                <TextBlock Text="{icons:Icon Pause}" FontFamily="{icons:IconFont Pause}"
+                                           FontSize="20" Foreground="{DynamicResource OnPrimaryBrush}"
+                                           IsVisible="{Binding IsPlaying}"/>
+                            </Grid>
+                        </Button>
+                        <Button Content="{icons:Icon SkipNext}" FontFamily="{icons:IconFont SkipNext}" FontSize="20"
+                                Command="{Binding SkipNextCommand}"
+                                Background="Transparent" BorderThickness="0" Padding="0"
+                                Width="32" Height="32" VerticalContentAlignment="Center"
+                                Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+                    </StackPanel>
+
+                    <!-- 信息块：文件名 + 时间（进度交互已上移至波形区） -->
+                    <StackPanel Grid.Column="1" Margin="20,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentFileName}"
+                                   FontSize="11" FontFamily="{DynamicResource UiFontFamily}"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                        <TextBlock FontSize="10" FontFamily="{DynamicResource MonoFontFamily}"
+                                   Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                   VerticalAlignment="Center">
+                            <Run Text="{Binding PositionText}"/>
+                            <Run Text=" / "/>
+                            <Run Text="{Binding DurationText}"/>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!-- 音量：图标 + 自定义 4px 轨道（对齐 Mockup） -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"
+                                VerticalAlignment="Center" Margin="0,0,8,0">
+                        <TextBlock Text="{icons:Icon VolumeUp}" FontFamily="{icons:IconFont VolumeUp}"
+                                   FontSize="16" Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                   VerticalAlignment="Center"/>
+                        <Grid Width="96" Height="14" VerticalAlignment="Center">
+                            <Border Height="4" VerticalAlignment="Center"
+                                    Background="{DynamicResource SurfaceBrush}"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}"
+                                    BorderThickness="1" CornerRadius="2"/>
+                            <Border Height="4" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                    Width="{Binding Volume, Converter={x:Static converters:ValueConverters.VolumeToWidth}}"
+                                    Background="{DynamicResource PrimaryBrush}" CornerRadius="2"
+                                    IsHitTestVisible="False">
+                                <Ellipse Width="8" Height="8" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                         Margin="0,0,-4,0"
+                                         Fill="{DynamicResource OnSurfaceBrush}"
+                                         Stroke="{DynamicResource OutlineVariantBrush}"
+                                         StrokeThickness="1"/>
+                            </Border>
+                            <!-- 透明 Slider 承接交互 -->
+                            <Slider Value="{Binding Volume}" Minimum="0" Maximum="1"
+                                    IsEnabled="{Binding HasFile}"
+                                    Background="Transparent" Opacity="0"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

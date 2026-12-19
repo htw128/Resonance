@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GUI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="GUI.Views.ToastMessageView"
+             x:DataType="vm:ToastMessageViewModel"
+             Width="344"
+             VerticalAlignment="Top"
+             HorizontalAlignment="Left">
+
+    <!-- 设计时预览：ToastMessageViewModel 依赖 ToastMessage 实例，无无参构造，因此不提供 Design.DataContext -->
+
+    <!-- 位置动画：宿主（MainWindow）通过改 Margin 让旧 Toast 向下让位，这里让 Margin 变化变成
+         非线性缓动动画（CubicEaseOut，先快后慢）；Opacity 用于新 Toast 淡入 / 旧 Toast 淡出。
+         注意：Avalonia 12 没有 RenderTransform 的动画器，所以位移只能走 Margin 这类可插值的布局属性。 -->
+    <UserControl.Transitions>
+        <Transitions>
+            <ThicknessTransition Property="Margin" Duration="0:0:0.28" Easing="CubicEaseOut" />
+            <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+        </Transitions>
+    </UserControl.Transitions>
+
+    <!-- 对齐设计稿 Toast - Error：344×80，圆角 8，1px 描边；ClipToBounds 让左侧 HeadLine 竖条与
+         底部倒计时条都被圆角裁切（设计稿里 HeadLine 高 144 超出画框，靠画框裁切才呈现为贴边竖条）。
+         内容区最小高度 80，Message 不限行数，长文案时整体按内容撑高。 -->
+    <Border CornerRadius="8"
+            MinHeight="80"
+            ClipToBounds="True"
+            BorderThickness="1"
+            BorderBrush="{Binding BorderBrush}"
+            Background="{Binding SurfaceBrush}">
+        <Panel>
+
+            <!-- HeadLine：左侧强调竖条 -->
+            <Border Width="4"
+                    HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                    Background="{Binding AccentBrush}" />
+
+            <Grid RowDefinitions="*,Auto">
+
+                <!-- Messages：图标块 37×37 + 间距 11 + 文字栈（Title 16px / Message 13px，间距 2） -->
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="17,14,4,13">
+                    <Border Grid.Column="0"
+                            Width="38" Height="38"
+                            CornerRadius="5"
+                            VerticalAlignment="Center"
+                            Margin="0,0,11,0"
+                            Background="{Binding IconBackgroundBrush}"
+                            BorderBrush="{Binding IconBorderBrush}"
+                            BorderThickness="1">
+                        <TextBlock Text="{Binding IconGlyph}"
+                                   FontFamily="{Binding IconFont}"
+                                   FontSize="18"
+                                   Foreground="{Binding IconGlyphBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Title}"
+                                   FontFamily="{DynamicResource UiFontSemiBoldFamily}"
+                                   FontSize="16"
+                                   TextWrapping="Wrap"
+                                   Foreground="{Binding TitleBrush}" />
+                        <TextBlock Text="{Binding Message}"
+                                   FontFamily="{DynamicResource UiFontFamily}"
+                                   FontSize="13"
+                                   LineHeight="15"
+                                   TextWrapping="Wrap"
+                                   Foreground="{Binding MessageBrush}" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- CountDownProgressBar：贴底细线（2px），从左往右填充；
+                     颜色由使用方注入：Foreground = 已填充，Background = 轨道 -->
+                <ProgressBar Grid.Row="1"
+                             Height="2"
+                             Minimum="0" Maximum="1"
+                             Value="{Binding Progress}"
+                             Theme="{DynamicResource ToastCountDownBarTheme}"
+                             Foreground="{Binding AccentBrush}"
+                             Background="{Binding ProgressTrackBrush}"
+                             VerticalAlignment="Bottom" />
+            </Grid>
+        </Panel>
+    </Border>
+</UserControl>

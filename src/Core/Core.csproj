@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net11.0</TargetFrameworks>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>15</LangVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Blake3" Version="3.0.2" />
+      <PackageReference Include="Dapper" Version="2.1.100" />
+      <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+      <PackageReference Include="System.Data.SQLite" Version="2.0.4" />
+      <PackageReference Include="z440.atl.core" Version="7.22.0" />
+    </ItemGroup>
+
+</Project>

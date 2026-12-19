@@ -1,0 +1,389 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- 暗色主题 (Material 3 Dark)                    -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <ResourceDictionary x:Key="Dark">
+
+            <!-- === Surface Colors === -->
+            <Color x:Key="SurfaceColor">#131315</Color>
+            <Color x:Key="SurfaceDimColor">#131315</Color>
+            <Color x:Key="SurfaceBrightColor">#39393B</Color>
+            <Color x:Key="SurfaceContainerLowestColor">#0E0E10</Color>
+            <Color x:Key="SurfaceContainerLowColor">#1B1B1D</Color>
+            <Color x:Key="SurfaceContainerColor">#1F1F21</Color>
+            <Color x:Key="SurfaceContainerHighColor">#2A2A2C</Color>
+            <Color x:Key="SurfaceContainerHighestColor">#353437</Color>
+            <Color x:Key="SurfaceVariantColor">#353437</Color>
+            <Color x:Key="BackgroundColor">#131315</Color>
+            <Color x:Key="InverseSurfaceColor">#E4E2E4</Color>
+            <Color x:Key="InverseOnSurfaceColor">#303032</Color>
+
+            <!-- === On-Surface Colors === -->
+            <Color x:Key="OnSurfaceColor">#E4E2E4</Color>
+            <Color x:Key="OnSurfaceVariantColor">#C2C6D6</Color>
+            <Color x:Key="OnBackgroundColor">#E4E2E4</Color>
+
+            <!-- === Outline Colors === -->
+            <Color x:Key="OutlineColor">#8C909F</Color>
+            <Color x:Key="OutlineVariantColor">#424754</Color>
+
+            <!-- === Primary Colors === -->
+            <Color x:Key="PrimaryColor">#ADC6FF</Color>
+            <Color x:Key="OnPrimaryColor">#002E6A</Color>
+            <Color x:Key="PrimaryContainerColor">#4D8EFF</Color>
+            <Color x:Key="OnPrimaryContainerColor">#00285D</Color>
+            <Color x:Key="PrimaryFixedColor">#D8E2FF</Color>
+            <Color x:Key="PrimaryFixedDimColor">#ADC6FF</Color>
+            <Color x:Key="OnPrimaryFixedColor">#001A42</Color>
+            <Color x:Key="OnPrimaryFixedVariantColor">#004395</Color>
+            <Color x:Key="InversePrimaryColor">#005AC2</Color>
+            <Color x:Key="SurfaceTintColor">#ADC6FF</Color>
+
+            <!-- === Secondary Colors === -->
+            <Color x:Key="SecondaryColor">#C8C6C9</Color>
+            <Color x:Key="OnSecondaryColor">#303033</Color>
+            <Color x:Key="SecondaryContainerColor">#47464A</Color>
+            <Color x:Key="OnSecondaryContainerColor">#B6B4B8</Color>
+            <Color x:Key="SecondaryFixedColor">#E4E1E5</Color>
+            <Color x:Key="SecondaryFixedDimColor">#C8C6C9</Color>
+            <Color x:Key="OnSecondaryFixedColor">#1B1B1E</Color>
+            <Color x:Key="OnSecondaryFixedVariantColor">#47464A</Color>
+
+            <!-- === Tertiary Colors === -->
+            <Color x:Key="TertiaryColor">#C8C6C8</Color>
+            <Color x:Key="OnTertiaryColor">#303032</Color>
+            <Color x:Key="TertiaryContainerColor">#929092</Color>
+            <Color x:Key="OnTertiaryContainerColor">#2A292B</Color>
+            <Color x:Key="TertiaryFixedColor">#E4E2E4</Color>
+            <Color x:Key="TertiaryFixedDimColor">#C8C6C8</Color>
+            <Color x:Key="OnTertiaryFixedColor">#1B1B1D</Color>
+            <Color x:Key="OnTertiaryFixedVariantColor">#474649</Color>
+
+            <!-- === Error Colors === -->
+            <Color x:Key="ErrorColor">#FFB4AB</Color>
+            <Color x:Key="OnErrorColor">#690005</Color>
+            <Color x:Key="ErrorContainerColor">#93000A</Color>
+            <Color x:Key="OnErrorContainerColor">#FFDAD6</Color>
+
+            <!-- ══════════════════════════════════ -->
+            <!-- 画刷 (SolidColorBrush)             -->
+            <!-- ══════════════════════════════════ -->
+
+            <!-- Surface Brushes -->
+            <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+            <SolidColorBrush x:Key="SurfaceDimBrush" Color="{StaticResource SurfaceDimColor}" />
+            <SolidColorBrush x:Key="SurfaceBrightBrush" Color="{StaticResource SurfaceBrightColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerLowestBrush" Color="{StaticResource SurfaceContainerLowestColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerLowBrush" Color="{StaticResource SurfaceContainerLowColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerBrush" Color="{StaticResource SurfaceContainerColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerHighBrush" Color="{StaticResource SurfaceContainerHighColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerHighestBrush" Color="{StaticResource SurfaceContainerHighestColor}" />
+            <SolidColorBrush x:Key="SurfaceVariantBrush" Color="{StaticResource SurfaceVariantColor}" />
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" />
+            <SolidColorBrush x:Key="InverseSurfaceBrush" Color="{StaticResource InverseSurfaceColor}" />
+            <SolidColorBrush x:Key="InverseOnSurfaceBrush" Color="{StaticResource InverseOnSurfaceColor}" />
+
+            <!-- On-Surface Brushes -->
+            <SolidColorBrush x:Key="OnSurfaceBrush" Color="{StaticResource OnSurfaceColor}" />
+            <SolidColorBrush x:Key="OnSurfaceVariantBrush" Color="{StaticResource OnSurfaceVariantColor}" />
+            <SolidColorBrush x:Key="OnBackgroundBrush" Color="{StaticResource OnBackgroundColor}" />
+
+            <!-- Outline Brushes -->
+            <SolidColorBrush x:Key="OutlineBrush" Color="{StaticResource OutlineColor}" />
+            <SolidColorBrush x:Key="OutlineVariantBrush" Color="{StaticResource OutlineVariantColor}" />
+
+            <!-- Primary Brushes -->
+            <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
+            <SolidColorBrush x:Key="OnPrimaryBrush" Color="{StaticResource OnPrimaryColor}" />
+            <SolidColorBrush x:Key="PrimaryContainerBrush" Color="{StaticResource PrimaryContainerColor}" />
+            <SolidColorBrush x:Key="OnPrimaryContainerBrush" Color="{StaticResource OnPrimaryContainerColor}" />
+            <SolidColorBrush x:Key="PrimaryFixedBrush" Color="{StaticResource PrimaryFixedColor}" />
+            <SolidColorBrush x:Key="PrimaryFixedDimBrush" Color="{StaticResource PrimaryFixedDimColor}" />
+            <SolidColorBrush x:Key="OnPrimaryFixedBrush" Color="{StaticResource OnPrimaryFixedColor}" />
+            <SolidColorBrush x:Key="OnPrimaryFixedVariantBrush" Color="{StaticResource OnPrimaryFixedVariantColor}" />
+            <SolidColorBrush x:Key="InversePrimaryBrush" Color="{StaticResource InversePrimaryColor}" />
+            <SolidColorBrush x:Key="SurfaceTintBrush" Color="{StaticResource SurfaceTintColor}" />
+
+            <!-- Secondary Brushes -->
+            <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}" />
+            <SolidColorBrush x:Key="OnSecondaryBrush" Color="{StaticResource OnSecondaryColor}" />
+            <SolidColorBrush x:Key="SecondaryContainerBrush" Color="{StaticResource SecondaryContainerColor}" />
+            <SolidColorBrush x:Key="OnSecondaryContainerBrush" Color="{StaticResource OnSecondaryContainerColor}" />
+            <SolidColorBrush x:Key="SecondaryFixedBrush" Color="{StaticResource SecondaryFixedColor}" />
+            <SolidColorBrush x:Key="SecondaryFixedDimBrush" Color="{StaticResource SecondaryFixedDimColor}" />
+            <SolidColorBrush x:Key="OnSecondaryFixedBrush" Color="{StaticResource OnSecondaryFixedColor}" />
+            <SolidColorBrush x:Key="OnSecondaryFixedVariantBrush" Color="{StaticResource OnSecondaryFixedVariantColor}" />
+
+            <!-- Tertiary Brushes -->
+            <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource TertiaryColor}" />
+            <SolidColorBrush x:Key="OnTertiaryBrush" Color="{StaticResource OnTertiaryColor}" />
+            <SolidColorBrush x:Key="TertiaryContainerBrush" Color="{StaticResource TertiaryContainerColor}" />
+            <SolidColorBrush x:Key="OnTertiaryContainerBrush" Color="{StaticResource OnTertiaryContainerColor}" />
+            <SolidColorBrush x:Key="TertiaryFixedBrush" Color="{StaticResource TertiaryFixedColor}" />
+            <SolidColorBrush x:Key="TertiaryFixedDimBrush" Color="{StaticResource TertiaryFixedDimColor}" />
+            <SolidColorBrush x:Key="OnTertiaryFixedBrush" Color="{StaticResource OnTertiaryFixedColor}" />
+            <SolidColorBrush x:Key="OnTertiaryFixedVariantBrush" Color="{StaticResource OnTertiaryFixedVariantColor}" />
+
+            <!-- Error Brushes -->
+            <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}" />
+            <SolidColorBrush x:Key="OnErrorBrush" Color="{StaticResource OnErrorColor}" />
+            <SolidColorBrush x:Key="ErrorContainerBrush" Color="{StaticResource ErrorContainerColor}" />
+            <SolidColorBrush x:Key="OnErrorContainerBrush" Color="{StaticResource OnErrorContainerColor}" />
+
+            <!-- 半透明画刷 (Opacity Variants) -->
+            <SolidColorBrush x:Key="PrimaryContainerDimBrush" Color="#1A4D8EFF" />
+            <SolidColorBrush x:Key="PrimaryContainerPaleBrush" Color="#334D8EFF" />
+            <SolidColorBrush x:Key="PrimaryPaleBrush" Color="#33ADC6FF" />
+            <SolidColorBrush x:Key="Primary30Brush" Color="#4DADC6FF" />
+            <SolidColorBrush x:Key="SecondaryPaleBrush" Color="#3347464A" />
+            <SolidColorBrush x:Key="TertiaryContainerPaleBrush" Color="#33929092" />
+            <SolidColorBrush x:Key="ErrorPaleBrush" Color="#3393000A" />
+            <SolidColorBrush x:Key="OutlineVariantHalfBrush" Color="#80424754" />
+            <SolidColorBrush x:Key="OutlineVariantLightBrush" Color="#4D424754" />
+            <SolidColorBrush x:Key="OnSurfaceVariantPaleBrush" Color="#33C2C6D6" />
+
+        </ResourceDictionary>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- 亮色主题 (Material 3 Light)                   -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <ResourceDictionary x:Key="Light">
+
+            <!-- === Surface Colors === -->
+            <Color x:Key="SurfaceColor">#FEFBFF</Color>
+            <Color x:Key="SurfaceDimColor">#DCD8E4</Color>
+            <Color x:Key="SurfaceBrightColor">#FEFBFF</Color>
+            <Color x:Key="SurfaceContainerLowestColor">#FFFFFF</Color>
+            <Color x:Key="SurfaceContainerLowColor">#F6F2FB</Color>
+            <Color x:Key="SurfaceContainerColor">#F0ECF5</Color>
+            <Color x:Key="SurfaceContainerHighColor">#EBE6EF</Color>
+            <Color x:Key="SurfaceContainerHighestColor">#E5E1EA</Color>
+            <Color x:Key="SurfaceVariantColor">#E1E0EC</Color>
+            <Color x:Key="BackgroundColor">#FEFBFF</Color>
+            <Color x:Key="InverseSurfaceColor">#313033</Color>
+            <Color x:Key="InverseOnSurfaceColor">#F2EFF4</Color>
+
+            <!-- === On-Surface Colors === -->
+            <Color x:Key="OnSurfaceColor">#1B1B1F</Color>
+            <Color x:Key="OnSurfaceVariantColor">#44474E</Color>
+            <Color x:Key="OnBackgroundColor">#1B1B1F</Color>
+
+            <!-- === Outline Colors === -->
+            <Color x:Key="OutlineColor">#74777F</Color>
+            <Color x:Key="OutlineVariantColor">#C3C6CF</Color>
+
+            <!-- === Primary Colors === -->
+            <Color x:Key="PrimaryColor">#005AC2</Color>
+            <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+            <Color x:Key="PrimaryContainerColor">#D8E2FF</Color>
+            <Color x:Key="OnPrimaryContainerColor">#001A42</Color>
+            <Color x:Key="PrimaryFixedColor">#D8E2FF</Color>
+            <Color x:Key="PrimaryFixedDimColor">#ADC6FF</Color>
+            <Color x:Key="OnPrimaryFixedColor">#001A42</Color>
+            <Color x:Key="OnPrimaryFixedVariantColor">#004395</Color>
+            <Color x:Key="InversePrimaryColor">#ADC6FF</Color>
+            <Color x:Key="SurfaceTintColor">#005AC2</Color>
+
+            <!-- === Secondary Colors === -->
+            <Color x:Key="SecondaryColor">#58585C</Color>
+            <Color x:Key="OnSecondaryColor">#FFFFFF</Color>
+            <Color x:Key="SecondaryContainerColor">#E4E1E5</Color>
+            <Color x:Key="OnSecondaryContainerColor">#141416</Color>
+            <Color x:Key="SecondaryFixedColor">#E4E1E5</Color>
+            <Color x:Key="SecondaryFixedDimColor">#C8C6C9</Color>
+            <Color x:Key="OnSecondaryFixedColor">#141416</Color>
+            <Color x:Key="OnSecondaryFixedVariantColor">#3F3E42</Color>
+
+            <!-- === Tertiary Colors === -->
+            <Color x:Key="TertiaryColor">#585859</Color>
+            <Color x:Key="OnTertiaryColor">#FFFFFF</Color>
+            <Color x:Key="TertiaryContainerColor">#E4E2E4</Color>
+            <Color x:Key="OnTertiaryContainerColor">#141416</Color>
+            <Color x:Key="TertiaryFixedColor">#E4E2E4</Color>
+            <Color x:Key="TertiaryFixedDimColor">#C8C6C8</Color>
+            <Color x:Key="OnTertiaryFixedColor">#141416</Color>
+            <Color x:Key="OnTertiaryFixedVariantColor">#3F3E42</Color>
+
+            <!-- === Error Colors === -->
+            <Color x:Key="ErrorColor">#BA1A1A</Color>
+            <Color x:Key="OnErrorColor">#FFFFFF</Color>
+            <Color x:Key="ErrorContainerColor">#FFDAD6</Color>
+            <Color x:Key="OnErrorContainerColor">#410002</Color>
+
+            <!-- ══════════════════════════════════ -->
+            <!-- 画刷 (SolidColorBrush)             -->
+            <!-- ══════════════════════════════════ -->
+
+            <!-- Surface Brushes -->
+            <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+            <SolidColorBrush x:Key="SurfaceDimBrush" Color="{StaticResource SurfaceDimColor}" />
+            <SolidColorBrush x:Key="SurfaceBrightBrush" Color="{StaticResource SurfaceBrightColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerLowestBrush" Color="{StaticResource SurfaceContainerLowestColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerLowBrush" Color="{StaticResource SurfaceContainerLowColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerBrush" Color="{StaticResource SurfaceContainerColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerHighBrush" Color="{StaticResource SurfaceContainerHighColor}" />
+            <SolidColorBrush x:Key="SurfaceContainerHighestBrush" Color="{StaticResource SurfaceContainerHighestColor}" />
+            <SolidColorBrush x:Key="SurfaceVariantBrush" Color="{StaticResource SurfaceVariantColor}" />
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" />
+            <SolidColorBrush x:Key="InverseSurfaceBrush" Color="{StaticResource InverseSurfaceColor}" />
+            <SolidColorBrush x:Key="InverseOnSurfaceBrush" Color="{StaticResource InverseOnSurfaceColor}" />
+
+            <!-- On-Surface Brushes -->
+            <SolidColorBrush x:Key="OnSurfaceBrush" Color="{StaticResource OnSurfaceColor}" />
+            <SolidColorBrush x:Key="OnSurfaceVariantBrush" Color="{StaticResource OnSurfaceVariantColor}" />
+            <SolidColorBrush x:Key="OnBackgroundBrush" Color="{StaticResource OnBackgroundColor}" />
+
+            <!-- Outline Brushes -->
+            <SolidColorBrush x:Key="OutlineBrush" Color="{StaticResource OutlineColor}" />
+            <SolidColorBrush x:Key="OutlineVariantBrush" Color="{StaticResource OutlineVariantColor}" />
+
+            <!-- Primary Brushes -->
+            <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
+            <SolidColorBrush x:Key="OnPrimaryBrush" Color="{StaticResource OnPrimaryColor}" />
+            <SolidColorBrush x:Key="PrimaryContainerBrush" Color="{StaticResource PrimaryContainerColor}" />
+            <SolidColorBrush x:Key="OnPrimaryContainerBrush" Color="{StaticResource OnPrimaryContainerColor}" />
+            <SolidColorBrush x:Key="PrimaryFixedBrush" Color="{StaticResource PrimaryFixedColor}" />
+            <SolidColorBrush x:Key="PrimaryFixedDimBrush" Color="{StaticResource PrimaryFixedDimColor}" />
+            <SolidColorBrush x:Key="OnPrimaryFixedBrush" Color="{StaticResource OnPrimaryFixedColor}" />
+            <SolidColorBrush x:Key="OnPrimaryFixedVariantBrush" Color="{StaticResource OnPrimaryFixedVariantColor}" />
+            <SolidColorBrush x:Key="InversePrimaryBrush" Color="{StaticResource InversePrimaryColor}" />
+            <SolidColorBrush x:Key="SurfaceTintBrush" Color="{StaticResource SurfaceTintColor}" />
+
+            <!-- Secondary Brushes -->
+            <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}" />
+            <SolidColorBrush x:Key="OnSecondaryBrush" Color="{StaticResource OnSecondaryColor}" />
+            <SolidColorBrush x:Key="SecondaryContainerBrush" Color="{StaticResource SecondaryContainerColor}" />
+            <SolidColorBrush x:Key="OnSecondaryContainerBrush" Color="{StaticResource OnSecondaryContainerColor}" />
+            <SolidColorBrush x:Key="SecondaryFixedBrush" Color="{StaticResource SecondaryFixedColor}" />
+            <SolidColorBrush x:Key="SecondaryFixedDimBrush" Color="{StaticResource SecondaryFixedDimColor}" />
+            <SolidColorBrush x:Key="OnSecondaryFixedBrush" Color="{StaticResource OnSecondaryFixedColor}" />
+            <SolidColorBrush x:Key="OnSecondaryFixedVariantBrush" Color="{StaticResource OnSecondaryFixedVariantColor}" />
+
+            <!-- Tertiary Brushes -->
+            <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource TertiaryColor}" />
+            <SolidColorBrush x:Key="OnTertiaryBrush" Color="{StaticResource OnTertiaryColor}" />
+            <SolidColorBrush x:Key="TertiaryContainerBrush" Color="{StaticResource TertiaryContainerColor}" />
+            <SolidColorBrush x:Key="OnTertiaryContainerBrush" Color="{StaticResource OnTertiaryContainerColor}" />
+            <SolidColorBrush x:Key="TertiaryFixedBrush" Color="{StaticResource TertiaryFixedColor}" />
+            <SolidColorBrush x:Key="TertiaryFixedDimBrush" Color="{StaticResource TertiaryFixedDimColor}" />
+            <SolidColorBrush x:Key="OnTertiaryFixedBrush" Color="{StaticResource OnTertiaryFixedColor}" />
+            <SolidColorBrush x:Key="OnTertiaryFixedVariantBrush" Color="{StaticResource OnTertiaryFixedVariantColor}" />
+
+            <!-- Error Brushes -->
+            <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}" />
+            <SolidColorBrush x:Key="OnErrorBrush" Color="{StaticResource OnErrorColor}" />
+            <SolidColorBrush x:Key="ErrorContainerBrush" Color="{StaticResource ErrorContainerColor}" />
+            <SolidColorBrush x:Key="OnErrorContainerBrush" Color="{StaticResource OnErrorContainerColor}" />
+
+            <!-- 半透明画刷 (Opacity Variants) -->
+            <SolidColorBrush x:Key="PrimaryContainerDimBrush" Color="#1AD8E2FF" />
+            <SolidColorBrush x:Key="PrimaryContainerPaleBrush" Color="#33D8E2FF" />
+            <SolidColorBrush x:Key="PrimaryPaleBrush" Color="#33005AC2" />
+            <SolidColorBrush x:Key="Primary30Brush" Color="#4D005AC2" />
+            <SolidColorBrush x:Key="SecondaryPaleBrush" Color="#33E4E1E5" />
+            <SolidColorBrush x:Key="TertiaryContainerPaleBrush" Color="#33E4E2E4" />
+            <SolidColorBrush x:Key="ErrorPaleBrush" Color="#33FFDAD6" />
+            <SolidColorBrush x:Key="OutlineVariantHalfBrush" Color="#80C3C6CF" />
+            <SolidColorBrush x:Key="OutlineVariantLightBrush" Color="#4DC3C6CF" />
+            <SolidColorBrush x:Key="OnSurfaceVariantPaleBrush" Color="#3344474E" />
+
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- 字体 (FontFamily) — 所有主题共用              -->
+    <!-- 来源：Google Fonts (OFL 许可证，见 Assets/Fonts) -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <FontFamily x:Key="UiFontFamily">avares://GUI/Assets/Fonts/HankenGrotesk-Regular.ttf#Hanken Grotesk</FontFamily>
+    <FontFamily x:Key="UiFontSemiBoldFamily">avares://GUI/Assets/Fonts/HankenGrotesk-SemiBold.ttf#Hanken Grotesk</FontFamily>
+    <FontFamily x:Key="UiFontBoldFamily">avares://GUI/Assets/Fonts/HankenGrotesk-Bold.ttf#Hanken Grotesk</FontFamily>
+    <FontFamily x:Key="MonoFontFamily">avares://GUI/Assets/Fonts/JetBrainsMono-Regular.ttf#JetBrains Mono</FontFamily>
+    <FontFamily x:Key="MonoFontMediumFamily">avares://GUI/Assets/Fonts/JetBrainsMono-Medium.ttf#JetBrains Mono</FontFamily>
+    <FontFamily x:Key="MonoFontSemiBoldFamily">avares://GUI/Assets/Fonts/JetBrainsMono-SemiBold.ttf#JetBrains Mono</FontFamily>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- 组件主题 (ControlTheme)                        -->
+    <!-- ═══════════════════════════════════════════════ -->
+
+    <!-- 细线进度条：header 后台任务总进度 + BackgroundTasks 面板任务进度复用 -->
+    <ControlTheme x:Key="ThinProgressBarTheme" TargetType="ProgressBar">
+        <Setter Property="Height" Value="8"/>
+        <Setter Property="Template">
+            <ControlTemplate TargetType="ProgressBar">
+                <Grid x:Name="PART_Track">
+                    <Border Height="8" CornerRadius="4"
+                            Background="{DynamicResource SurfaceContainerHighestBrush}"/>
+                    <!-- 已填充部分：ClipToBounds + 圆角，让内部流光被裁剪在指示条内 -->
+                    <Border x:Name="PART_Indicator" Height="8" HorizontalAlignment="Left"
+                            CornerRadius="4" ClipToBounds="True"
+                            Background="{DynamicResource PrimaryBrush}">
+                        <!-- 45° 流光，三层配合：
+                             1) PART_ShimmerShear 只负责恒定的 skewX(-45deg)，让光带边缘变成 45°（右上-左下）；
+                                它比指示条高（32px，超出部分被指示条裁掉），这样 45° 的斜边才有足够的
+                                横向跨度，在 8px 的细条里也看得出“斜着扫”；
+                             2) PART_Shimmer 是一块很宽的载体，背景用「绝对单位 + Repeat」的横向渐变，
+                                按固定 120px 一个周期平铺出连续的明暗光带 —— 周期是屏幕像素，
+                                不随进度条宽度缩放，所以流动速度恒定（fill 越长，光带越多、跑完越久）；
+                             3) 动画每次只平移“一个周期”就循环，因此接缝处完全对齐，看着是持续不断的流动 -->
+                        <Border x:Name="PART_ShimmerShear" IsHitTestVisible="False"
+                                Height="32" VerticalAlignment="Center"
+                                RenderTransform="skewX(-45deg)">
+                            <Canvas ClipToBounds="False">
+                                <!-- 载体的宽度远大于任何窗口宽度，配合 Canvas 不裁剪，平移过程中左右都不会露空 -->
+                                <Border x:Name="PART_Shimmer" Canvas.Left="-1600" Canvas.Top="0"
+                                        Width="4000" Height="32">
+                                    <Border.Background>
+                                        <!-- 绝对坐标（不带 %）+ Repeat：每 120px 平铺一个明暗周期。
+                                             停止点不设“全透明平台”，明暗平滑相接，细条上也一直有明暗过渡在走 -->
+                                        <LinearGradientBrush SpreadMethod="Repeat"
+                                                             StartPoint="0,0" EndPoint="180,0">
+                                            <GradientStop Offset="0" Color="#00FFFFFF"/>
+                                            <GradientStop Offset="0.3" Color="#2EFFFFFF"/>
+                                            <GradientStop Offset="0.5" Color="#73FFFFFF"/>
+                                            <GradientStop Offset="0.7" Color="#2EFFFFFF"/>
+                                            <GradientStop Offset="1" Color="#00FFFFFF"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                            </Canvas>
+                        </Border>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- 流光动画：每 1.6s 平移正好一个周期（120px），速度约 75px/s，与 fill 长度无关；
+             因为正好走满一个周期，0% 和 100% 的画面完全一致，循环无跳变 -->
+        <Style Selector="^ /template/ Border#PART_Shimmer">
+            <Style.Animations>
+                <Animation Duration="0:0:1.6" IterationCount="INFINITE" Easing="LinearEasing">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Canvas.Left" Value="-1600"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Canvas.Left" Value="-1420"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </ControlTheme>
+
+    <!-- Toast 倒计时进度条：贴底细线（2px、方头、无流光），从左往右填充。
+         三档配色共用本主题，颜色由使用方注入：Foreground = 已填充，Background = 轨道 -->
+    <ControlTheme x:Key="ToastCountDownBarTheme" TargetType="ProgressBar">
+        <Setter Property="Height" Value="2"/>
+        <Setter Property="Template">
+            <ControlTemplate TargetType="ProgressBar">
+                <Grid x:Name="PART_Track">
+                    <Border Height="2" Background="{TemplateBinding Background}"/>
+                    <Border x:Name="PART_Indicator" Height="2" HorizontalAlignment="Left"
+                            Background="{TemplateBinding Foreground}"/>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

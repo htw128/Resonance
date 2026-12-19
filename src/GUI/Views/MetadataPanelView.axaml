@@ -1,0 +1,474 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GUI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l10n="using:GUI.Converters"
+             xmlns:converters="using:GUI.Converters"
+             xmlns:icons="using:GUI.Converters"
+             mc:Ignorable="d"
+             x:Class="GUI.Views.MetadataPanelView"
+             x:DataType="vm:MetadataPanelViewModel">
+    <Design.DataContext>
+        <vm:MetadataPanelViewModel/>
+    </Design.DataContext>
+
+    <UserControl.Resources>
+        <converters:TagColorConverter x:Key="TagBg" />
+        <converters:TagColorConverter x:Key="TagFg" />
+        <converters:TagColorConverter x:Key="TagBorder" />
+        <converters:StarIndexFillConverter x:Key="StarFilled" />
+        <converters:StarIndexFillConverter x:Key="StarEmpty" Inverse="True" />
+    </UserControl.Resources>
+    
+    <UserControl.Styles>
+        <!-- 一级边框样式 -->
+        <Style Selector="Border.first">
+            <Setter Property="Padding"          Value="8"/>
+            <Setter Property="BorderThickness"  Value="1"/>
+            <Setter Property="BorderBrush"      Value="{DynamicResource OutlineVariantBrush}"/>
+        </Style>
+        <Style Selector="Border.first:not(.artwork)">
+            <Setter Property="IsVisible"        Value="{Binding HasFile}"/>
+        </Style>
+        <Style Selector="Border.first.artwork">
+            <Setter Property="IsVisible"        Value="{Binding HasArtwork}"/>
+        </Style>
+        <!-- 二级边框样式 -->
+        <Style Selector="Border.second">
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantHalfBrush}" />
+            <Setter Property="BorderThickness" Value="0, 1"/>
+            <Setter Property="Padding" Value="0 4 0 8"/>
+        </Style>
+        
+        <!-- 元数据标签 -->
+        <Style Selector="TextBlock.metadataLabel">
+            <Setter Property="Foreground"           Value="{DynamicResource OnSurfaceVariantBrush}" />
+            <Setter Property="Margin"               Value="0,0,12,0"/>
+            <Setter Property="VerticalAlignment"    Value="Center"/>
+            <Setter Property="TextAlignment"        Value="Right"/>
+            <Setter Property="FontSize"             Value="11"/>
+        </Style>
+        
+        <!-- 元数据值 -->
+        <Style Selector="TextBox.metadataValue">
+            <Setter Property="FontSize"                     Value="11"/>
+            <Setter Property="Height"                       Value="18"/>
+            <Setter Property="BorderThickness"              Value="0"/>
+            <Setter Property="Padding"                      Value="0 4 0 0"/>
+            <Setter Property="HorizontalContentAlignment"   Value="Right"/>
+            <Setter Property="VerticalContentAlignment"     Value="Center"/>
+            <Setter Property="CornerRadius"                 Value="0"/>
+            <Setter Property="Background"                   Value="Transparent"/>
+            <!-- 等小杜帮我做一个更好的设计 -->
+        </Style>
+        
+        <!-- 评分星星 -->
+        <Style Selector="Button.rate">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Width" Value="18"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.rate:pressed">
+            <Setter Property="RenderTransform" Value="none" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer Background="{DynamicResource SurfaceContainerLowColor}">
+        <StackPanel>
+            <!-- 文件头部 -->
+            <Border Classes="first">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding CurrentFile.Filename}" FontSize="14" FontWeight="Bold"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding CurrentFile.Directory}" FontSize="10"
+                               Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Tech Info（只读） -->
+            <Border Classes="first">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{l10n:Localize InfoSection}" Classes="smallcaps"/>
+                    <ItemsControl ItemsSource="{Binding TechInfoFields}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MetadataFieldVm">
+                                <Grid ColumnDefinitions="Auto,*" Margin="0,1">
+                                    <TextBlock Grid.Column="0" Text="{Binding Label}" FontSize="11"
+                                               Foreground="{DynamicResource OnSurfaceVariantBrush}" Margin="0,0,12,0"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="11"
+                                               FontFamily="{DynamicResource MonoFontFamily}"
+                                               TextAlignment="Right"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Tags -->
+            <Border Classes="first">
+                <StackPanel Spacing="4" ClipToBounds="False">
+                    <TextBlock Text="{l10n:Localize Tags}" Classes="smallcaps"/>
+
+                    <!-- Chip 列表 -->
+                    <ItemsControl ItemsSource="{Binding TagChips}" ClipToBounds="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel ClipToBounds="False"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.Styles>
+                            <Style Selector="Button.delete_btn">
+                                <Setter Property="Opacity" Value="0"/>
+                                <Setter Property="IsHitTestVisible" Value="False"/>
+                            </Style>
+                            <Style Selector="Grid.chip:pointerover Button.delete_btn">
+                                <Setter Property="Opacity" Value="1"/>
+                                <Setter Property="IsHitTestVisible" Value="True"/>
+                            </Style>
+                            <Style Selector="Button.delete_btn:pointerover">
+                                <Setter Property="Opacity" Value="1"/>
+                                <Setter Property="IsHitTestVisible" Value="True"/>
+                            </Style>
+                        </ItemsControl.Styles>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String" >
+                                <Grid Classes="chip" Margin="0,0,4,4" Background="Transparent" ClipToBounds="False">
+                                    <Button Command="{Binding $parent[ItemsControl].((vm:MetadataPanelViewModel)DataContext).SelectTagCommand}"
+                                            CommandParameter="{Binding .}" Cursor="Hand"
+                                            Background="{Binding ., Converter={StaticResource TagBg}, ConverterParameter=Background}"
+                                            BorderBrush="{Binding ., Converter={StaticResource TagBorder}, ConverterParameter=Border}"
+                                            BorderThickness="1" CornerRadius="2" Padding="6,2"
+                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                                        <TextBlock Text="{Binding ., Converter={x:Static converters:ValueConverters.ToUpper}}"
+                                                   FontSize="10" FontFamily="JetBrains Mono, Monospace"
+                                                   Foreground="{Binding ., Converter={StaticResource TagFg}, ConverterParameter=Foreground}"
+                                                   LetterSpacing="0.1" Padding="0,2,0,0"/>
+                                    </Button>
+                                    <Button Classes="delete_btn"
+                                            Command="{Binding $parent[ItemsControl].((vm:MetadataPanelViewModel)DataContext).RemoveTagCommand}"
+                                            CommandParameter="{Binding .}"
+                                            HorizontalAlignment="{Binding $parent[ItemsControl].((vm:MetadataPanelViewModel)DataContext).TagPosition}" VerticalAlignment="Top"
+                                            Margin="-4,-4,0,0"
+                                            Width="14" Height="14"
+                                            Background="{DynamicResource ErrorBrush}"
+                                            Foreground="{DynamicResource OnErrorBrush}"
+                                            CornerRadius="7" Cursor="Hand"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center">
+                                        <Path Data="M 2.5,4.5 L 7.5,9.5 M 7.5,4.5 L 2.5,9.5"
+                                              Stroke="{DynamicResource OnErrorBrush}"
+                                              StrokeThickness="1.5"
+                                              StrokeLineCap="Round"
+                                              Width="14" Height="14"/>
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- 添加 Tag 按钮 / 内联输入 -->
+                    <Button Command="{Binding StartAddTagCommand}" Cursor="Hand"
+                            IsVisible="{Binding !IsAddingTag}" Margin="0,0,0,4"
+                            Background="Transparent" Padding="6,2"
+                            BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1"
+                            CornerRadius="2">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Opacity" Value="0.8"/>
+                            </Style>
+                        </Button.Styles>
+                        <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Text="+" FontSize="11"
+                                       FontFamily="JetBrains Mono, Monospace"
+                                       Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                       VerticalAlignment="Center" Padding="0,2,0,0"/>
+                            <TextBlock Text="{l10n:Localize Tag}" FontSize="11"
+                                       FontFamily="JetBrains Mono, Monospace"
+                                       Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                       VerticalAlignment="Center" Padding="0,2,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- 内联输入框 -->
+                    <DockPanel LastChildFill="True" IsVisible="{Binding IsAddingTag}">
+                        <Button DockPanel.Dock="Right" Content="✓"
+                                Command="{Binding ConfirmAddTagCommand}" Width="24" Height="24"
+                                FontSize="12" Margin="4,0,0,0"/>
+                        <TextBox Text="{Binding NewTagText}" PlaceholderText="{l10n:Localize TagName}"
+                                 Height="24" FontSize="11"
+                                 KeyDown="OnNewTagKeyDown"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="first">
+                <StackPanel>
+                    <TextBlock Text="{l10n:Localize BwfMetadataSection}" Classes="smallcaps"/>
+                    
+                    <!-- BWF/iXML 元数据 — 分组1: 分类与风格 -->
+                    <Border Classes="second" BorderThickness="0 0 0 1">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{l10n:Localize GroupCategory}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+                            <ItemsControl ItemsSource="{Binding CategoryFields}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MetadataFieldVm">
+                                        <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding IsVisible}" Margin="0,2">
+                                            <TextBlock Grid.Column="0" Text="{Binding Label}" Classes="metadataLabel"/>
+                                            <TextBox Grid.Column="1" Text="{Binding Value}" Classes="metadataValue"
+                                                     IsVisible="{Binding IsTextBox}" LostFocus="OnFieldLostFocus"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="{l10n:Localize AddField}" Click="ShowAddFieldFlyout" Tag="Category"
+                                    FontSize="10" Padding="6,2" Background="Transparent"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1"
+                                    CornerRadius="2" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BWF/iXML 元数据 — 分组2: 人员 -->
+                    <Border Classes="second">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{l10n:Localize GroupPersonnel}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+                            <ItemsControl ItemsSource="{Binding PersonnelFields}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MetadataFieldVm">
+                                        <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding IsVisible}" Margin="0,2">
+                                            <TextBlock Grid.Column="0" Text="{Binding Label}" Classes="metadataLabel"/>
+                                            <TextBox Grid.Column="1" Text="{Binding Value}" Classes="metadataValue"
+                                                     IsVisible="{Binding IsTextBox}" LostFocus="OnFieldLostFocus"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="{l10n:Localize AddField}" Click="ShowAddFieldFlyout" Tag="Personnel"
+                                    FontSize="10" Padding="6,2" Background="Transparent"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1"
+                                    CornerRadius="2" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BWF/iXML 元数据 — 分组3: 录制信息 -->
+                    <Border Classes="second">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{l10n:Localize GroupRecording}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+                            <ItemsControl ItemsSource="{Binding RecordingFields}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MetadataFieldVm">
+                                        <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding IsVisible}" Margin="0,2">
+                                            <TextBlock Grid.Column="0" Text="{Binding Label}" Classes="metadataLabel"/>
+                                            <TextBox Grid.Column="1" Text="{Binding Value}" Classes="metadataValue"
+                                                     IsVisible="{Binding IsTextBox}"
+                                                     AcceptsReturn="{Binding IsMultiline}"
+                                                     TextWrapping="Wrap" LostFocus="OnFieldLostFocus"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="{l10n:Localize AddField}" Click="ShowAddFieldFlyout" Tag="Recording"
+                                    FontSize="10" Padding="6,2" Background="Transparent"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1"
+                                    CornerRadius="2" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BWF/iXML 元数据 — 分组4: 作品结构 -->
+                    <Border Classes="second">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{l10n:Localize GroupWork}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+                            <ItemsControl ItemsSource="{Binding WorkFields}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MetadataFieldVm">
+                                        <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding IsVisible}" Margin="0,2">
+                                            <TextBlock Grid.Column="0" Text="{Binding Label}" Classes="metadataLabel"/>
+                                            <TextBox Grid.Column="1" Text="{Binding Value}" Classes="metadataValue"
+                                                     IsVisible="{Binding IsTextBox}" LostFocus="OnFieldLostFocus"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="{l10n:Localize AddField}" Click="ShowAddFieldFlyout" Tag="Work"
+                                    FontSize="10" Padding="6,2" Background="Transparent"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1"
+                                    CornerRadius="2" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BWF/iXML 元数据 — 分组5: 状态标记 -->
+                    <Border Classes="second">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{l10n:Localize GroupStatus}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+                            <ItemsControl ItemsSource="{Binding StatusFields}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MetadataFieldVm">
+                                        <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding IsVisible}" Margin="0,2">
+                                            <TextBlock Grid.Column="0" Text="{Binding Label}" Classes="metadataLabel"/>
+                                            <CheckBox Grid.Column="1" IsChecked="{Binding BoolValue}"
+                                                      IsVisible="{Binding IsBool}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="{l10n:Localize AddField}" Click="ShowAddFieldFlyout" Tag="Status"
+                                    FontSize="10" Padding="6,2" Background="Transparent"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1"
+                                    CornerRadius="2" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BWF/iXML 元数据 — 分组6: 备注 -->
+                    <Border  Classes="second">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{l10n:Localize GroupNotes}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+                            <ItemsControl ItemsSource="{Binding NotesFields}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MetadataFieldVm">
+                                        <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding IsVisible}" Margin="0,2">
+                                            <TextBlock Grid.Column="0" Text="{Binding Label}" Classes="metadataLabel"/>
+                                            <!-- TextBox for text fields -->
+                                            <TextBox Grid.Column="1" Text="{Binding Value}" Classes="metadataValue"
+                                                     IsVisible="{Binding IsTextBox}" LostFocus="OnFieldLostFocus"/>
+                                            <!-- Star buttons for Rating -->
+                                            <StackPanel Grid.Column="1" IsVisible="{Binding IsRating}"
+                                                        Orientation="Horizontal" Spacing="1" VerticalAlignment="Center">
+                                                <Button Command="{Binding $parent[ItemsControl].((vm:MetadataPanelViewModel)DataContext).SetRatingCommand}"
+                                                        CommandParameter="1" Classes="rate">
+                                                    <Grid>
+                                                        <TextBlock Classes="star-filled" Text="{icons:Icon StarFilled}"
+                                                                   FontFamily="{icons:IconFont StarFilled}" FontSize="12"
+                                                                   Foreground="{DynamicResource SecondaryBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarFilled}, ConverterParameter=1}"/>
+                                                        <TextBlock Classes="star-empty" Text="{icons:Icon Star}"
+                                                                   FontFamily="{icons:IconFont Star}" FontSize="12"
+                                                                   Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarEmpty}, ConverterParameter=1}"/>
+                                                    </Grid>
+                                                </Button>
+                                                <Button Command="{Binding $parent[ItemsControl].((vm:MetadataPanelViewModel)DataContext).SetRatingCommand}"
+                                                        CommandParameter="2" Classes="rate">
+                                                    <Grid>
+                                                        <TextBlock Classes="star-filled" Text="{icons:Icon StarFilled}"
+                                                                   FontFamily="{icons:IconFont StarFilled}" FontSize="12"
+                                                                   Foreground="{DynamicResource SecondaryBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarFilled}, ConverterParameter=2}"/>
+                                                        <TextBlock Classes="star-empty" Text="{icons:Icon Star}"
+                                                                   FontFamily="{icons:IconFont Star}" FontSize="12"
+                                                                   Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarEmpty}, ConverterParameter=2}"/>
+                                                    </Grid>
+                                                </Button>
+                                                <Button Command="{Binding $parent[ItemsControl].((vm:MetadataPanelViewModel)DataContext).SetRatingCommand}"
+                                                        CommandParameter="3" Classes="rate">
+                                                    <Grid>
+                                                        <TextBlock Classes="star-filled" Text="{icons:Icon StarFilled}"
+                                                                   FontFamily="{icons:IconFont StarFilled}" FontSize="12"
+                                                                   Foreground="{DynamicResource SecondaryBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarFilled}, ConverterParameter=3}"/>
+                                                        <TextBlock Classes="star-empty" Text="{icons:Icon Star}"
+                                                                   FontFamily="{icons:IconFont Star}" FontSize="12"
+                                                                   Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarEmpty}, ConverterParameter=3}"/>
+                                                    </Grid>
+                                                </Button>
+                                                <Button Command="{Binding $parent[ItemsControl].((vm:MetadataPanelViewModel)DataContext).SetRatingCommand}"
+                                                        CommandParameter="4" Classes="rate">
+                                                    <Grid>
+                                                        <TextBlock Classes="star-filled" Text="{icons:Icon StarFilled}"
+                                                                   FontFamily="{icons:IconFont StarFilled}" FontSize="12"
+                                                                   Foreground="{DynamicResource SecondaryBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarFilled}, ConverterParameter=4}"/>
+                                                        <TextBlock Classes="star-empty" Text="{icons:Icon Star}"
+                                                                   FontFamily="{icons:IconFont Star}" FontSize="12"
+                                                                   Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarEmpty}, ConverterParameter=4}"/>
+                                                    </Grid>
+                                                </Button>
+                                                <Button Command="{Binding $parent[ItemsControl].((vm:MetadataPanelViewModel)DataContext).SetRatingCommand}"
+                                                        CommandParameter="5" Classes="rate">
+                                                    <Grid>
+                                                        <TextBlock Classes="star-filled" Text="{icons:Icon StarFilled}"
+                                                                   FontFamily="{icons:IconFont StarFilled}" FontSize="12"
+                                                                   Foreground="{DynamicResource SecondaryBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarFilled}, ConverterParameter=5}"/>
+                                                        <TextBlock Classes="star-empty" Text="{icons:Icon Star}"
+                                                                   FontFamily="{icons:IconFont Star}" FontSize="12"
+                                                                   Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                                                   IsVisible="{Binding RatingValue, Converter={StaticResource StarEmpty}, ConverterParameter=5}"/>
+                                                    </Grid>
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="{l10n:Localize AddField}" Click="ShowAddFieldFlyout" Tag="Notes"
+                                    FontSize="10" Padding="6,2" Background="Transparent"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1"
+                                    CornerRadius="2" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BWF/iXML 元数据 — 分组7: 用户自定义 -->
+                    <Border Classes="second" BorderThickness="0 1 0 0">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{l10n:Localize GroupUser}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+                            <ItemsControl ItemsSource="{Binding UserFields}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MetadataFieldVm">
+                                        <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding IsVisible}" Margin="0,2">
+                                            <TextBlock Grid.Column="0" Text="{Binding Label}" Classes="metadataLabel"/>
+                                            <TextBox Grid.Column="1" Text="{Binding Value}" Classes="metadataValue"
+                                                     IsVisible="{Binding IsTextBox}" LostFocus="OnFieldLostFocus"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="{l10n:Localize AddField}" Click="ShowAddFieldFlyout" Tag="User"
+                                    FontSize="10" Padding="6,2" Background="Transparent"
+                                    BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1"
+                                    CornerRadius="2" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Artwork 封面（仅数据库有图时显示） -->
+            <Border Classes="first artwork">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{l10n:Localize ArtworkSection}" Classes="smallcaps"/>
+                    <TextBlock Text="{l10n:Localize LoadingFromDisk}" FontSize="11"
+                               Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                               IsVisible="{Binding IsArtworkLoading}"/>
+                    <Image Source="{Binding ArtworkBitmap}" MaxWidth="280" Stretch="Uniform"
+                           IsVisible="{Binding !IsArtworkLoading}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 未选择文件 -->
+            <TextBlock Text="{l10n:Localize SelectFileToViewMetadata}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                       IsVisible="{Binding !HasFile}"
+                       Margin="0,20,0,0"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,185 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GUI.ViewModels"
+        xmlns:views="using:GUI.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:l10n="using:GUI.Converters"
+        xmlns:icons="using:GUI.Converters"
+        mc:Ignorable="d" d:DesignWidth="1440" d:DesignHeight="1024"
+        x:Class="GUI.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        x:Name="Root"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Resonance"
+        Width="1440" Height="1024"
+        MinWidth="1280" MinHeight="800">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <NativeMenu.Menu>
+        <NativeMenu />
+    </NativeMenu.Menu>
+
+    <Window.Styles>
+        <!-- 搜索框「一键清除」按钮：图标按钮，无底色，鼠标悬浮时提亮并显示手型光标 -->
+        <Style Selector="Button.search-clear">
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.search-clear:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceBrush}"/>
+        </Style>
+
+        <!-- 搜索框内的 TextBox：屏蔽 Fluent 主题自带的状态视觉。
+             背景与描边全部交给外层 SearchBorder 统一呈现，避免
+             ① 悬停时内部底色变深（TextControlBackgroundPointerOver）
+             ② 聚焦时出现一圈蓝色高亮描边（TextControlBorderBrushFocused + 2px 边框） -->
+        <Style Selector="TextBox#GlobalSearchBox /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TextBox#GlobalSearchBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TextBox#GlobalSearchBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <!-- 悬停/聚焦时主题还会改 TextBox 自身的前景色，这里固定为常态色，文字颜色不再跳动 -->
+        <Style Selector="TextBox#GlobalSearchBox:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceBrush}"/>
+        </Style>
+        <Style Selector="TextBox#GlobalSearchBox:focus">
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceBrush}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="40,*,Auto">
+
+        <!-- HEADER -->
+        <Border Grid.Row="0" Padding="12,0" BorderBrush="{DynamicResource OutlineVariantBrush}"
+                BorderThickness="0,0,0,1" Background="{DynamicResource SurfaceBrush}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <TextBlock Grid.Column="0" Text="RESONANCE"
+                           IsVisible="{OnPlatform macOS=True, Default=False}"
+                           FontFamily="{DynamicResource UiFontBoldFamily}"
+                           FontSize="11" FontWeight="Bold"
+                           Foreground="{DynamicResource PrimaryBrush}"
+                           LetterSpacing="0.1"
+                           VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <!-- 非 macOS（Windows/Linux）：汉堡按钮，点击在行内展开/收起菜单栏（内容与 macOS 原生菜单共用 MainMenuDefinition） -->
+                <Button Grid.Column="0" x:Name="WindowsMenuButton"
+                        IsVisible="{OnPlatform Default=True, macOS=False}"
+                        Content="{icons:Icon Menu}"
+                        FontFamily="{icons:IconFont Menu}" FontSize="16"
+                        Width="24" Height="24" Padding="0"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        Margin="0,0,12,0" Background="Transparent"/>
+                <!-- 非 macOS（Windows/Linux）：行内菜单栏（原生 App 风格），默认收起；展开时隐藏搜索框避免互相挤占 -->
+                <Menu Grid.Column="1" x:Name="WindowsMenuBar"
+                      IsVisible="False"
+                      HorizontalAlignment="Left" VerticalAlignment="Center"
+                      Background="Transparent" BorderThickness="0"
+                      FontSize="12" FontFamily="{DynamicResource UiFontFamily}"/>
+                <!-- 居中搜索框（对齐 Mockup：448px、24px 高、surface-container-high 底） -->
+                <Border Grid.Column="1" Width="448" HorizontalAlignment="Center"
+                        x:Name="SearchBorder"
+                        Height="24" VerticalAlignment="Center"
+                        Background="{DynamicResource SurfaceContainerHighBrush}"
+                        BorderBrush="{DynamicResource OutlineVariantBrush}"
+                        BorderThickness="1" CornerRadius="4" Padding="8,0">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Grid.Column="0" Text="{icons:Icon Search}"
+                                   FontFamily="{icons:IconFont Search}" FontSize="14"
+                                   Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox Grid.Column="1" Text="{Binding GlobalSearchText}"
+                                 x:Name="GlobalSearchBox"
+                                 PlaceholderText="{l10n:Localize SearchFilesAndTags}"
+                                 BorderThickness="0" Background="Transparent"
+                                 Padding="0" Height="24"
+                                 FontSize="12" FontFamily="{DynamicResource UiFontFamily}"
+                                 VerticalContentAlignment="Center"/>
+                        <Button Grid.Column="2" Classes="search-clear"
+                                Command="{Binding ClearGlobalSearchCommand}"
+                                IsVisible="{Binding HasGlobalSearchText}"
+                                Content="{icons:Icon Close}"
+                                FontFamily="{icons:IconFont Close}" FontSize="14"
+                                Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                Width="16" Height="16" Padding="0"
+                                Margin="6,0,0,0"
+                                Background="Transparent" BorderThickness="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                VerticalAlignment="Center"
+                                ToolTip.Tip="{l10n:Localize ClearSearch}"/>
+                    </Grid>
+                </Border>
+                <!-- 后台任务入口：点击打开 Background Tasks 窗口；有运行中任务时显示总进度，
+                     有出错任务时进度条右侧显示警告图标。无任务时不显示 -->
+                <Button Grid.Column="2"
+                        Command="{Binding OpenBackgroundTasksCommand}"
+                        IsVisible="{Binding BackgroundTasksVM.HasTasks}"
+                        Height="24" Padding="0"
+                        Background="Transparent" BorderThickness="0"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="{l10n:Localize BackgroundTasks}">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <ProgressBar Minimum="0" Maximum="1"
+                                     Width="96"
+                                     Value="{Binding BackgroundTasksVM.OverallProgress}"
+                                     IsVisible="{Binding BackgroundTasksVM.HasRunningTask}"
+                                     Theme="{DynamicResource ThinProgressBarTheme}"
+                                     VerticalAlignment="Center"/>
+                        <TextBlock Text="{icons:Icon Warning}"
+                                   FontFamily="{icons:IconFont Warning}" FontSize="16"
+                                   Foreground="{DynamicResource ErrorBrush}"
+                                   IsVisible="{Binding BackgroundTasksVM.HasError}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- 主内容区：三栏布局 -->
+        <Grid Grid.Row="1" ColumnDefinitions="220,*,320">
+
+            <!-- 左侧边栏：目录树 + 标签 -->
+            <Border Grid.Column="0" BorderBrush="{DynamicResource OutlineVariantBrush}"
+                    BorderThickness="0,0,1,0">
+                <views:TagTreeView DataContext="{Binding TagTreeVM}" />
+            </Border>
+
+            <!-- 中间文件列表 -->
+            <Border Grid.Column="1">
+                <views:FileListView DataContext="{Binding FileListVM}" />
+            </Border>
+
+            <!-- 右侧元数据面板 -->
+            <Border Grid.Column="2" BorderBrush="{DynamicResource OutlineVariantBrush}"
+                    BorderThickness="1,0,0,0">
+                <views:MetadataPanelView DataContext="{Binding MetadataPanelVM}" />
+            </Border>
+        </Grid>
+
+        <!-- 底部：播放栏 + 波形占位 -->
+        <Border Grid.Row="2">
+            <views:PlayerBarView DataContext="{Binding PlayerBarVM}" />
+        </Border>
+
+        <!-- TOAST 宿主：窗口右上角（距右边 20、距 header 下沿 16、条间距 12 由代码计算），
+             覆盖全部行以便浮在三栏内容之上；Panel 无背景，空白区域不拦截鼠标命中。
+             条目位置与进出场动画由 MainWindow.axaml.cs 统一编排。 -->
+        <Panel Grid.Row="0" Grid.RowSpan="3"
+               x:Name="ToastHost"
+               Width="344" Margin="0,56,20,0"
+               HorizontalAlignment="Right" VerticalAlignment="Top"
+               IsHitTestVisible="True" />
+
+    </Grid>
+</Window>

@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="About" xml:space="preserve">
+        <value>About…</value>
+    </data>
+    <data name="Preferences" xml:space="preserve">
+        <value>Preferences…</value>
+    </data>
+    <data name="Database" xml:space="preserve">
+        <value>Database</value>
+    </data>
+    <data name="MenuDeleteOrphanArtwork" xml:space="preserve">
+        <value>Delete Unused Artworks</value>
+    </data>
+    <data name="ScanDirectory" xml:space="preserve">
+        <value>Scan Directory</value>
+    </data>
+    <data name="SelectAudioDirectory" xml:space="preserve">
+        <value>Select Audio Directory</value>
+    </data>
+    <data name="SearchFilesHint" xml:space="preserve">
+        <value>Search files...</value>
+    </data>
+    <data name="Refresh" xml:space="preserve">
+        <value>Refresh</value>
+    </data>
+    <data name="NoFilesHint" xml:space="preserve">
+        <value>No files yet. Scan a directory to add audio files.</value>
+    </data>
+    <data name="Metadata" xml:space="preserve">
+        <value>Metadata</value>
+    </data>
+    <data name="Save" xml:space="preserve">
+        <value>Save</value>
+    </data>
+    <data name="BasicInfo" xml:space="preserve">
+        <value>Basic Info</value>
+    </data>
+    <data name="Rating" xml:space="preserve">
+        <value>Rating</value>
+    </data>
+    <data name="TagsAndDescription" xml:space="preserve">
+        <value>Tags &amp; Description</value>
+    </data>
+    <data name="Category" xml:space="preserve">
+        <value>Category</value>
+    </data>
+    <data name="KeywordsCommaSeparated" xml:space="preserve">
+        <value>Keywords (comma-separated)</value>
+    </data>
+    <data name="Description" xml:space="preserve">
+        <value>Description</value>
+    </data>
+    <data name="Notes" xml:space="preserve">
+        <value>Notes</value>
+    </data>
+    <data name="DurationLabel" xml:space="preserve">
+        <value>Duration: </value>
+    </data>
+    <data name="SampleRateLabel" xml:space="preserve">
+        <value>Sample Rate: </value>
+    </data>
+    <data name="BitDepthLabel" xml:space="preserve">
+        <value>Bit Depth: </value>
+    </data>
+    <data name="ChannelsLabel" xml:space="preserve">
+        <value>Channels: </value>
+    </data>
+    <data name="TypeLabel" xml:space="preserve">
+        <value>Format: </value>
+    </data>
+    <data name="SelectFileToViewMetadata" xml:space="preserve">
+        <value>Select a file to view metadata</value>
+    </data>
+    <data name="CategoryPlaceholder" xml:space="preserve">
+        <value>Enter category...</value>
+    </data>
+    <data name="KeywordsPlaceholder" xml:space="preserve">
+        <value>Enter keywords...</value>
+    </data>
+    <data name="DescriptionPlaceholder" xml:space="preserve">
+        <value>Enter description...</value>
+    </data>
+    <data name="NotesPlaceholder" xml:space="preserve">
+        <value>Enter notes...</value>
+    </data>
+    <data name="Processed" xml:space="preserve">
+        <value>Processed: </value>
+    </data>
+    <data name="AddedFormat" xml:space="preserve">
+        <value>Added: {0}</value>
+    </data>
+    <data name="SkippedFormat" xml:space="preserve">
+        <value>Skipped: {0}</value>
+    </data>
+    <data name="Close" xml:space="preserve">
+        <value>Close</value>
+    </data>
+    <data name="Browse" xml:space="preserve">
+        <value>Browse</value>
+    </data>
+    <data name="ClearFilters" xml:space="preserve">
+        <value>Clear Filters</value>
+    </data>
+    <data name="Tags" xml:space="preserve">
+        <value>TAGS</value>
+    </data>
+    <data name="ScanPreparing" xml:space="preserve">
+        <value>Preparing to scan...</value>
+    </data>
+    <data name="ScanDiscovering" xml:space="preserve">
+        <value>Discovering files...</value>
+    </data>
+    <data name="ScanParsing" xml:space="preserve">
+        <value>Found {0} files, parsing metadata...</value>
+    </data>
+    <data name="ScanComplete" xml:space="preserve">
+        <value>Scan complete: {0} added, {1} skipped</value>
+    </data>
+    <data name="ScanError" xml:space="preserve">
+        <value>Scan error: {0}</value>
+    </data>
+    <data name="NoFileSelected" xml:space="preserve">
+        <value>No file selected</value>
+    </data>
+    <data name="ChannelsMono" xml:space="preserve">
+        <value>Mono</value>
+    </data>
+    <data name="ChannelsStereo" xml:space="preserve">
+        <value>Stereo</value>
+    </data>
+    <data name="SortByField" xml:space="preserve">
+        <value>Sort by:</value>
+    </data>
+    <data name="MacOsFileManager" xml:space="preserve">
+        <value>Open database file in Finder...</value>
+    </data>
+    <data name="WindowsFileManager" xml:space="preserve">
+        <value>Open database file in Windows Explorer...</value>
+    </data>
+    <data name="OtherFileManager" xml:space="preserve">
+        <value>Open database file in File Manager...</value>
+    </data>
+    <data name="WaveformPlaceholder" xml:space="preserve">
+        <value>Waveform preview coming soon</value>
+    </data>
+    <data name="InfoSection" xml:space="preserve">
+        <value>INFO</value>
+    </data>
+    <data name="BwfMetadataSection" xml:space="preserve">
+        <value>BWF/iXML METADATA</value>
+    </data>
+    <data name="ArtworkSection" xml:space="preserve">
+        <value>ARTWORK</value>
+    </data>
+    <data name="DirectorySection" xml:space="preserve">
+        <value>DIRECTORY</value>
+    </data>
+    <data name="FileSizeLabel" xml:space="preserve">
+        <value>File Size: </value>
+    </data>
+    <data name="FormatLabel" xml:space="preserve">
+        <value>Format: </value>
+    </data>
+    <data name="NoArtwork" xml:space="preserve">
+        <value>No artwork</value>
+    </data>
+    <data name="AddTagTooltip" xml:space="preserve">
+        <value>Add Tag</value>
+    </data>
+    <data name="SortByName" xml:space="preserve">
+        <value>Sort by Name</value>
+    </data>
+    <data name="SortByDuration" xml:space="preserve">
+        <value>Sort by Duration</value>
+    </data>
+    <data name="FilterAll" xml:space="preserve">
+        <value>All</value>
+    </data>
+    <data name="SearchFilesAndTags" xml:space="preserve">
+        <value>Search files, tags...</value>
+    </data>
+    <data name="ClearSearch" xml:space="preserve">
+        <value>Clear search</value>
+    </data>
+    <data name="ResultStringSingle" xml:space="preserve">
+        <value>{0} Result</value>
+    </data>
+    <data name="ResultStringPlural" xml:space="preserve">
+        <value>{0} Results</value>
+    </data>
+    <data name="DurationTitle" xml:space="preserve">
+        <value>Duration</value>
+    </data>
+    <data name="SampleRateTitle" xml:space="preserve">
+        <value>Sample Rate</value>
+    </data>
+    <data name="ChannelTitle" xml:space="preserve">
+        <value>Channel</value>
+    </data>
+    <data name="FileString" xml:space="preserve">
+        <value>File</value>
+    </data>
+    <data name="CategoryLabel" xml:space="preserve">
+        <value>Category: </value>
+    </data>
+    <data name="Originator" xml:space="preserve">
+        <value>Originator</value>
+    </data>
+    <data name="Scene" xml:space="preserve">
+        <value>Scene</value>
+    </data>
+    <data name="Take" xml:space="preserve">
+        <value>Take</value>
+    </data>
+    <data name="NothingFoundHint" xml:space="preserve">
+        <value>No asset found with your search : (</value>
+    </data>
+    <data name="Tag" xml:space="preserve">
+        <value>Tag</value>
+    </data>
+    <data name="TagName" xml:space="preserve">
+        <value>Tag name...</value>
+    </data>
+    <data name="LoadingFromDisk" xml:space="preserve">
+        <value>Loading...</value>
+    </data>
+    <data name="FilterAndMode" xml:space="preserve">
+        <value>AND</value>
+    </data>
+    <data name="FilterOrMode" xml:space="preserve">
+        <value>OR</value>
+    </data>
+    <data name="AddField" xml:space="preserve">
+        <value>+ Add Field</value>
+    </data>
+    <data name="NoHiddenFields" xml:space="preserve">
+        <value>No fields to add</value>
+    </data>
+    <data name="Yes" xml:space="preserve">
+        <value>Yes</value>
+    </data>
+    <data name="No" xml:space="preserve">
+        <value>No</value>
+    </data>
+    <!-- Group titles -->
+    <data name="GroupCategory" xml:space="preserve">
+        <value>Category &amp; Style</value>
+    </data>
+    <data name="GroupPersonnel" xml:space="preserve">
+        <value>Personnel</value>
+    </data>
+    <data name="GroupRecording" xml:space="preserve">
+        <value>Recording</value>
+    </data>
+    <data name="GroupWork" xml:space="preserve">
+        <value>Work Structure</value>
+    </data>
+    <data name="GroupStatus" xml:space="preserve">
+        <value>Status Flags</value>
+    </data>
+    <data name="GroupNotes" xml:space="preserve">
+        <value>Notes</value>
+    </data>
+    <data name="GroupUser" xml:space="preserve">
+        <value>User Custom</value>
+    </data>
+    <!-- Tech Info field labels -->
+    <data name="DateAddedColon" xml:space="preserve">
+        <value>Date Added: </value>
+    </data>
+    <data name="LastWriteTime" xml:space="preserve">
+        <value>Modified: </value>
+    </data>
+    <data name="CreationTime" xml:space="preserve">
+        <value>Created: </value>
+    </data>
+    <!-- BWF field labels -->
+    <data name="Bpm" xml:space="preserve">
+        <value>BPM</value>
+    </data>
+    <data name="FrameRate" xml:space="preserve">
+        <value>Frame Rate</value>
+    </data>
+    <data name="Timecode" xml:space="preserve">
+        <value>Timecode</value>
+    </data>
+    <data name="CatId" xml:space="preserve">
+        <value>Cat ID</value>
+    </data>
+    <data name="CategoryFull" xml:space="preserve">
+        <value>Category Full</value>
+    </data>
+    <data name="Genre" xml:space="preserve">
+        <value>Genre</value>
+    </data>
+    <data name="Style" xml:space="preserve">
+        <value>Style</value>
+    </data>
+    <data name="Mood" xml:space="preserve">
+        <value>Mood</value>
+    </data>
+    <data name="Keywords" xml:space="preserve">
+        <value>Keywords</value>
+    </data>
+    <data name="Artist" xml:space="preserve">
+        <value>Artist</value>
+    </data>
+    <data name="Composer" xml:space="preserve">
+        <value>Composer</value>
+    </data>
+    <data name="Designer" xml:space="preserve">
+        <value>Designer</value>
+    </data>
+    <data name="Recordist" xml:space="preserve">
+        <value>Recordist</value>
+    </data>
+    <data name="Publisher" xml:space="preserve">
+        <value>Publisher</value>
+    </data>
+    <data name="Manufacturer" xml:space="preserve">
+        <value>Manufacturer</value>
+    </data>
+    <data name="OriginatorRef" xml:space="preserve">
+        <value>Originator Ref</value>
+    </data>
+    <data name="Microphone" xml:space="preserve">
+        <value>Microphone</value>
+    </data>
+    <data name="MicPerspective" xml:space="preserve">
+        <value>Mic Perspective</value>
+    </data>
+    <data name="Location" xml:space="preserve">
+        <value>Location</value>
+    </data>
+    <data name="GroupField" xml:space="preserve">
+        <value>Group</value>
+    </data>
+    <data name="Markers" xml:space="preserve">
+        <value>Markers</value>
+    </data>
+    <data name="ChannelLayout" xml:space="preserve">
+        <value>Channel Layout</value>
+    </data>
+    <data name="FxName" xml:space="preserve">
+        <value>FX Name</value>
+    </data>
+    <data name="Copyright" xml:space="preserve">
+        <value>Copyright</value>
+    </data>
+    <data name="CodingHistory" xml:space="preserve">
+        <value>Coding History</value>
+    </data>
+    <data name="ProjectName" xml:space="preserve">
+        <value>Project Name</value>
+    </data>
+    <data name="Library" xml:space="preserve">
+        <value>Library</value>
+    </data>
+    <data name="CdTitle" xml:space="preserve">
+        <value>CD Title</value>
+    </data>
+    <data name="TrackTitle" xml:space="preserve">
+        <value>Track Title</value>
+    </data>
+    <data name="TrackNumber" xml:space="preserve">
+        <value>Track No.</value>
+    </data>
+    <data name="DiskNumber" xml:space="preserve">
+        <value>Disk No.</value>
+    </data>
+    <data name="Episode" xml:space="preserve">
+        <value>Episode</value>
+    </data>
+    <data name="Tape" xml:space="preserve">
+        <value>Tape</value>
+    </data>
+    <data name="CueNumber" xml:space="preserve">
+        <value>Cue No.</value>
+    </data>
+    <data name="SyncPoint" xml:space="preserve">
+        <value>Sync Point</value>
+    </data>
+    <data name="ReleaseDate" xml:space="preserve">
+        <value>Release Date</value>
+    </data>
+    <data name="TrackYear" xml:space="preserve">
+        <value>Year</value>
+    </data>
+    <data name="IsEdited" xml:space="preserve">
+        <value>Edited</value>
+    </data>
+    <data name="IsSplit" xml:space="preserve">
+        <value>Split</value>
+    </data>
+    <data name="Comments" xml:space="preserve">
+        <value>Comments</value>
+    </data>
+    <data name="User1" xml:space="preserve">
+        <value>Custom 1</value>
+    </data>
+    <data name="User2" xml:space="preserve">
+        <value>Custom 2</value>
+    </data>
+    <data name="User3" xml:space="preserve">
+        <value>Custom 3</value>
+    </data>
+    <data name="User4" xml:space="preserve">
+        <value>Custom 4</value>
+    </data>
+    <data name="User5" xml:space="preserve">
+        <value>Custom 5</value>
+    </data>
+    <data name="User6" xml:space="preserve">
+        <value>Custom 6</value>
+    </data>
+    <data name="User7" xml:space="preserve">
+        <value>Custom 7</value>
+    </data>
+    <data name="User8" xml:space="preserve">
+        <value>Custom 8</value>
+    </data>
+    <data name="DateAdded" xml:space="preserve">
+        <value>Date Added</value>
+    </data>
+    <data name="Name" xml:space="preserve">
+        <value>Name</value>
+    </data>
+    <data name="Channels" xml:space="preserve">
+        <value>Channels</value>
+    </data>
+    <data name="Type" xml:space="preserve">
+        <value>Format</value>
+    </data>
+    <data name="BackgroundTasks" xml:space="preserve">
+        <value>Background Tasks</value>
+    </data>
+    <data name="ScanFolderBrief" xml:space="preserve">
+        <value>Scanning folder “{0}”…</value>
+    </data>
+    <data name="ScanQueued" xml:space="preserve">
+        <value>Waiting for other tasks…</value>
+    </data>
+    <data name="NoBackgroundTasks" xml:space="preserve">
+        <value>No background tasks</value>
+    </data>
+    <data name="Cancel" xml:space="preserve">
+        <value>Cancel</value>
+    </data>
+    <data name="ScanCompleteTitle" xml:space="preserve">
+        <value>Scan complete</value>
+    </data>
+    <data name="ScanAddedOnly" xml:space="preserve">
+        <value>{0:N0} audio assets added to the database.</value>
+    </data>
+    <data name="ScanSkippedTitle" xml:space="preserve">
+        <value>Scan finished with skipped files</value>
+    </data>
+    <data name="ScanResultCounts" xml:space="preserve">
+        <value>{0:N0} added, {1:N0} skipped</value>
+    </data>
+    <data name="ScanFailedTitle" xml:space="preserve">
+        <value>Scan failed</value>
+    </data>
+    <data name="ScanFailedDetail" xml:space="preserve">
+        <value>Reason: {0}</value>
+    </data>
+    <data name="AudioEngineNotAvailable" xml:space="preserve">
+        <value>Audio not available</value>
+    </data>
+    <data name="UnknownReason" xml:space="preserve">
+        <value>Uncatalogued reason.</value>
+    </data>
+    <data name="Settings" xml:space="preserve">
+        <value>Settings</value>
+    </data>
+    <data name="SettingsPlaceholder" xml:space="preserve">
+        <value>Settings window.</value>
+    </data>
+    <data name="MenuDebug" xml:space="preserve">
+        <value>Debug</value>
+    </data>
+    <data name="MenuShowSuccessToast" xml:space="preserve">
+        <value>Show success toast</value>
+    </data>
+    <data name="MenuShowWarningToast" xml:space="preserve">
+        <value>Show warning toast</value>
+    </data>
+    <data name="MenuShowErrorToast" xml:space="preserve">
+        <value>Show error toast</value>
+    </data>
+    <data name="ToastSuccessTitle" xml:space="preserve">
+        <value>Success</value>
+    </data>
+    <data name="ToastWarningTitle" xml:space="preserve">
+        <value>Warning</value>
+    </data>
+    <data name="ToastErrorTitle" xml:space="preserve">
+        <value>Error</value>
+    </data>
+    <data name="ToastSampleMessage" xml:space="preserve">
+        <value>This is a sample message</value>
+    </data>
+    <data name="AudioUnavailableDisabled" xml:space="preserve">
+        <value>Audio output is disabled by environment variable {0}</value>
+    </data>
+    <data name="AudioUnavailablePlatform" xml:space="preserve">
+        <value>No audio native library is available for this platform ({0})</value>
+    </data>
+    <data name="AudioUnavailableNativeNotFound" xml:space="preserve">
+        <value>Audio library not found. Searched the following locations:
+{0}</value>
+    </data>
+    <data name="AudioUnavailableNativeLoadFailed" xml:space="preserve">
+        <value>Failed to load the audio native library: {0}</value>
+    </data>
+    <data name="AudioUnavailableDeviceInit" xml:space="preserve">
+        <value>Failed to initialize the audio device (error code: {0})</value>
+    </data>
+    <data name="AudioUnavailableAlreadyInitialized" xml:space="preserve">
+        <value>The audio engine was already initialized elsewhere; only one instance is allowed per process</value>
+    </data>
+    <data name="AudioUnavailableUnexpected" xml:space="preserve">
+        <value>Audio engine initialization failed: {0}</value>
+    </data>
+    <data name="AudioUnavailableQuarantineHint" xml:space="preserve">
+        <value>Hint: if the file exists but cannot be loaded, macOS may have blocked it. Run "xattr -c" on it and restart the app.</value>
+    </data>
+</root>

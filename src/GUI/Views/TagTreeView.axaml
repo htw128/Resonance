@@ -1,0 +1,121 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GUI.ViewModels"
+             xmlns:models="using:GUI.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l10n="using:GUI.Converters"
+             xmlns:icons="using:GUI.Converters"
+             xmlns:converters="using:GUI.Converters"
+             mc:Ignorable="d"
+             x:Class="GUI.Views.TagTreeView"
+             x:DataType="vm:TagTreeViewModel">
+    <UserControl.Styles>
+        <!-- 激活的关键词标签：加容器背景高亮 -->
+        <Style Selector="Button.tag-keyword">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.tag-keyword:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SecondaryPaleBrush}"/>
+        </Style>
+        <!-- 激活态文字（名称/计数 → primary，对齐 Mockup） -->
+        <Style Selector="TextBlock.active">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+        <!-- 目录树行：悬停/选中背景 -->
+        <Style Selector="TreeViewItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="CornerRadius" Value="0"/>
+        </Style>
+        <Style Selector="TreeViewItem:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighBrush}"/>
+        </Style>
+        <Style Selector="TreeViewItem:selected">
+            <Setter Property="Background" Value="{DynamicResource SurfaceContainerHighestBrush}"/>
+        </Style>
+        <!-- 选中目录：文字/图标转 primary -->
+        <Style Selector="TreeViewItem:selected TextBlock.directory-name">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+        <Style Selector="TreeViewItem:selected TextBlock.directory-icon">
+            <Setter Property="Text" Value="{icons:Icon FolderOpen}"/>
+        </Style>
+    </UserControl.Styles>
+    <UserControl.Resources>
+        <converters:BoolToSelectionBrushConverter x:Key="ActiveBrush"/>
+    </UserControl.Resources>
+    <Design.DataContext>
+        <vm:TagTreeViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto,*" Background="{DynamicResource SurfaceContainerLowColor}">
+        <!-- 目录树标题 -->
+        <TextBlock Grid.Row="0" Classes="smallcaps"
+                   Text="{l10n:Localize DirectorySection}" Margin="4,10,0,4"/>
+
+        <!-- 目录树 -->
+        <TreeView Grid.Row="1" Margin="0,0,4,0"
+                  ItemsSource="{Binding DirectoryNodes}"
+                  SelectedItem="{Binding SelectedDirectoryNode}">
+            <TreeView.ItemTemplate>
+                <TreeDataTemplate x:DataType="models:DirectoryNode"
+                                  ItemsSource="{Binding Children}">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Classes="directory-icon" Text="{icons:Icon Folder}"
+                                   FontFamily="{icons:IconFont Folder}" FontSize="12" VerticalAlignment="Center"/>
+                        <TextBlock Classes="directory-name" Text="{Binding Name}"
+                                   FontSize="12" FontFamily="{DynamicResource UiFontFamily}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TreeDataTemplate>
+            </TreeView.ItemTemplate>
+        </TreeView>
+
+        <!-- 分隔线 -->
+        <Border Grid.Row="2" Height="1" Background="{DynamicResource OutlineVariantHalfBrush}" Margin="8,10"/>
+
+        <!-- 标签标题 + 添加按钮 -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="4,0,4,4">
+            <TextBlock Classes="smallcaps" Text="{l10n:Localize Tags}"/>
+            <TextBlock Grid.Column="1" Text="{icons:Icon Add}"
+                       FontFamily="{icons:IconFont Add}" FontSize="14"
+                       Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                       Cursor="Hand" Margin="4,0,0,0"/>
+        </Grid>
+
+        <!-- 标签列表 -->
+        <ScrollViewer Grid.Row="4">
+            <ItemsControl ItemsSource="{Binding KeywordNodes}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TagTreeNode">
+                        <Button Command="{Binding $parent[ItemsControl].((vm:TagTreeViewModel)DataContext).ToggleTagCommand}"
+                                CommandParameter="{Binding Name}"
+                                Classes="tag-keyword"
+                                Cursor="Hand" Padding="0" Margin="0,1"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                BorderThickness="0" CornerRadius="4">
+                            <Border Background="{Binding IsActive, Converter={StaticResource ActiveBrush}}"
+                                    CornerRadius="4" Padding="4,2">
+                                <StackPanel Orientation="Horizontal" Spacing="6" Margin="4,2,4,2">
+                                    <Ellipse Width="10" Height="10"
+                                             Fill="{Binding EllipseFill}"
+                                             Stroke="{Binding Color}"
+                                             StrokeThickness="1.5"
+                                             VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Name}" FontSize="12"
+                                               FontFamily="{DynamicResource UiFontFamily}"
+                                               Classes.active="{Binding IsActive}"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Count}" FontSize="10"
+                                               FontFamily="{DynamicResource MonoFontFamily}"
+                                               Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                               Classes.active="{Binding IsActive}"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

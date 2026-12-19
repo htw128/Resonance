@@ -1,0 +1,132 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GUI.ViewModels"
+        xmlns:l10n="using:GUI.Converters"
+        xmlns:icons="using:GUI.Converters"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="450"
+        x:Class="GUI.Views.BackgroundTasksView"
+        x:DataType="vm:BackgroundTasksViewModel"
+        Title="{l10n:Localize BackgroundTasks}"
+        Width="700" Height="450"
+        CanResize="True"
+        Background="Transparent"
+        ExtendClientAreaToDecorationsHint="False"
+        TransparencyLevelHint="Transparent"
+        WindowDecorations="None"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:BackgroundTasksViewModel/>
+    </Design.DataContext>
+
+    <Window.Styles>
+        <!-- 取消按钮：默认隐藏，任务条目悬停时显示 -->
+        <Style Selector="Button.cancel">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="RenderTransform" Value="none"/>
+        </Style>
+        <Style Selector=".task-item:pointerover Button.cancel">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="IsHitTestVisible" Value="True"/>
+            <Setter Property="RenderTransform" Value="none"/>
+        </Style>
+    </Window.Styles>
+
+    <!-- 面板：纯色 SurfaceContainer(#1F1F21) + 圆角 18 + padding 30/20（对齐设计稿） -->
+    <Border Background="{DynamicResource SurfaceContainerBrush}"
+            CornerRadius="18"
+            ClipToBounds="True"
+            Padding="30,20">
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- 标题栏（自绘）：关闭按钮按平台置于左（macOS）或右（Windows/Linux） -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Height="36"
+                  Background="Transparent"
+                  PointerPressed="OnTitleBarPointerPressed">
+                <Button Grid.Column="0"
+                        IsVisible="{OnPlatform macOS=True, Default=False}"
+                        Click="OnCloseClick"
+                        Content="{icons:Icon Close}" FontFamily="{icons:IconFont Close}" FontSize="24"
+                        Background="Transparent" BorderThickness="0" Padding="0"
+                        Width="24" Height="24"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        Foreground="{DynamicResource OnSurfaceBrush}" RenderTransform="none"/>
+                <TextBlock Grid.Column="1" Text="{l10n:Localize BackgroundTasks}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontSize="30" FontFamily="{DynamicResource UiFontSemiBoldFamily}"
+                           Foreground="{DynamicResource OnSurfaceBrush}"/>
+                <Button Grid.Column="2"
+                        IsVisible="{OnPlatform macOS=False, Default=True}"
+                        Click="OnCloseClick"
+                        Content="{icons:Icon Close}" FontFamily="{icons:IconFont Close}" FontSize="14"
+                        Background="Transparent" BorderThickness="0" Padding="0"
+                        Width="24" Height="24"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        Foreground="{DynamicResource OnSurfaceBrush}"
+                        RenderTransform="none"/>
+            </Grid>
+
+            <!-- 任务列表（可滚动）+ 空状态 -->
+            <ScrollViewer Grid.Row="1" Margin="0,16,0,0"
+                          HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Tasks}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BackgroundTaskItem">
+                            <!-- 整条透明容器：Background 非空才可命中，悬停经过文字/进度条/留白都保持显示，不闪烁；
+                                 上下 padding(3+3) + 分隔线 ≈ 设计稿条目 gap 10 -->
+                            <Border Classes="task-item" Background="Transparent" Padding="0,3">
+                                <Grid RowDefinitions="Auto,Auto">
+                                    <StackPanel Grid.Row="0" >
+                                        <TextBlock Text="{Binding WorkBrief}"
+                                                   FontSize="24" FontFamily="{DynamicResource UiFontSemiBoldFamily}"
+                                                   Foreground="{DynamicResource OnSurfaceBrush}"
+                                                   TextWrapping="Wrap"/>
+                                        <Grid ColumnDefinitions="*,Auto" Height="24">
+                                            <ProgressBar Grid.Column="0"
+                                                         Minimum="0" Maximum="1" Value="{Binding Progress}"
+                                                         Theme="{DynamicResource ThinProgressBarTheme}"
+                                                         VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                            <Button Grid.Column="1" Classes="cancel"
+                                                    Command="{Binding $parent[ItemsControl].((vm:BackgroundTasksViewModel)DataContext).CancelTaskCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    ToolTip.Tip="{l10n:Localize Cancel}"
+                                                    Content="{icons:Icon Close}" FontFamily="{icons:IconFont Close}" FontSize="12"
+                                                    Width="24" Height="24" Padding="0" CornerRadius="12"
+                                                    Background="{DynamicResource OnSurfaceVariantPaleBrush}"
+                                                    BorderThickness="0"
+                                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                    Foreground="{DynamicResource OnSurfaceBrush}"/>
+                                        </Grid>
+                                        <TextBlock Text="{Binding WorkDetail}" Margin="0, 4, 0, 0"
+                                                   FontSize="12" FontFamily="{DynamicResource UiFontFamily}"
+                                                   Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <Border Grid.Row="1" Height="3" Margin="0,16,0,10"
+                                            Background="{DynamicResource SurfaceContainerHighestBrush}"
+                                            IsVisible="{Binding !IsLast}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- 空状态：所有任务结束（成功 / 取消）后条目移除，窗口保持打开时提示 -->
+            <TextBlock Grid.Row="1" Text="{l10n:Localize NoBackgroundTasks}"
+                       IsVisible="{Binding !HasTasks}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       FontSize="12" FontFamily="{DynamicResource UiFontFamily}"
+                       Foreground="{DynamicResource OnSurfaceVariantBrush}"/>
+        </Grid>
+    </Border>
+</Window>

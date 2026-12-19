@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="About" xml:space="preserve">
+        <value>关于…</value>
+    </data>
+    <data name="Preferences" xml:space="preserve">
+        <value>偏好设置…</value>
+    </data>
+    <data name="Database" xml:space="preserve">
+        <value>数据库</value>
+    </data>
+    <data name="MenuDeleteOrphanArtwork" xml:space="preserve">
+        <value>删除未使用的封面</value>
+    </data>
+    <data name="ScanDirectory" xml:space="preserve">
+        <value>扫描目录</value>
+    </data>
+    <data name="SelectAudioDirectory" xml:space="preserve">
+        <value>选择音频目录</value>
+    </data>
+    <data name="SearchFilesHint" xml:space="preserve">
+        <value>搜索文件...</value>
+    </data>
+    <data name="Refresh" xml:space="preserve">
+        <value>刷新</value>
+    </data>
+    <data name="NoFilesHint" xml:space="preserve">
+        <value>暂无文件，请先扫描目录添加音频文件。</value>
+    </data>
+    <data name="Metadata" xml:space="preserve">
+        <value>元数据</value>
+    </data>
+    <data name="Save" xml:space="preserve">
+        <value>保存</value>
+    </data>
+    <data name="BasicInfo" xml:space="preserve">
+        <value>基础信息</value>
+    </data>
+    <data name="Rating" xml:space="preserve">
+        <value>评分</value>
+    </data>
+    <data name="TagsAndDescription" xml:space="preserve">
+        <value>标签与描述</value>
+    </data>
+    <data name="Category" xml:space="preserve">
+        <value>分类</value>
+    </data>
+    <data name="KeywordsCommaSeparated" xml:space="preserve">
+        <value>关键词（逗号分隔）</value>
+    </data>
+    <data name="Description" xml:space="preserve">
+        <value>描述</value>
+    </data>
+    <data name="Notes" xml:space="preserve">
+        <value>备注</value>
+    </data>
+    <data name="DurationLabel" xml:space="preserve">
+        <value>时长: </value>
+    </data>
+    <data name="SampleRateLabel" xml:space="preserve">
+        <value>采样率: </value>
+    </data>
+    <data name="BitDepthLabel" xml:space="preserve">
+        <value>位深: </value>
+    </data>
+    <data name="ChannelsLabel" xml:space="preserve">
+        <value>声道: </value>
+    </data>
+    <data name="TypeLabel" xml:space="preserve">
+        <value>格式: </value>
+    </data>
+    <data name="SelectFileToViewMetadata" xml:space="preserve">
+        <value>选择文件查看元数据</value>
+    </data>
+    <data name="CategoryPlaceholder" xml:space="preserve">
+        <value>输入分类...</value>
+    </data>
+    <data name="KeywordsPlaceholder" xml:space="preserve">
+        <value>输入关键词...</value>
+    </data>
+    <data name="DescriptionPlaceholder" xml:space="preserve">
+        <value>输入描述...</value>
+    </data>
+    <data name="NotesPlaceholder" xml:space="preserve">
+        <value>输入备注...</value>
+    </data>
+    <data name="Processed" xml:space="preserve">
+        <value>已处理: </value>
+    </data>
+    <data name="AddedFormat" xml:space="preserve">
+        <value>新增: {0}</value>
+    </data>
+    <data name="SkippedFormat" xml:space="preserve">
+        <value>跳过: {0}</value>
+    </data>
+    <data name="Close" xml:space="preserve">
+        <value>关闭</value>
+    </data>
+    <data name="Browse" xml:space="preserve">
+        <value>浏览</value>
+    </data>
+    <data name="ClearFilters" xml:space="preserve">
+        <value>清除筛选</value>
+    </data>
+    <data name="Tags" xml:space="preserve">
+        <value>标签</value>
+    </data>
+    <data name="ScanPreparing" xml:space="preserve">
+        <value>准备扫描...</value>
+    </data>
+    <data name="ScanDiscovering" xml:space="preserve">
+        <value>正在发现文件...</value>
+    </data>
+    <data name="ScanParsing" xml:space="preserve">
+        <value>发现 {0} 个文件，正在解析元数据...</value>
+    </data>
+    <data name="ScanComplete" xml:space="preserve">
+        <value>扫描完成：新增 {0}，跳过 {1}</value>
+    </data>
+    <data name="ScanError" xml:space="preserve">
+        <value>扫描出错：{0}</value>
+    </data>
+    <data name="NoFileSelected" xml:space="preserve">
+        <value>未选择文件</value>
+    </data>
+    <data name="ChannelsMono" xml:space="preserve">
+        <value>单声道</value>
+    </data>
+    <data name="ChannelsStereo" xml:space="preserve">
+        <value>立体声</value>
+    </data>
+    <data name="SortByField" xml:space="preserve">
+        <value>排序字段：</value>
+    </data>
+    <data name="MacOsFileManager" xml:space="preserve">
+        <value>在访达中打开数据库…</value>
+    </data>
+    <data name="WindowsFileManager" xml:space="preserve">
+        <value>在Windows资源管理器中打开数据库…</value>
+    </data>
+    <data name="OtherFileManager" xml:space="preserve">
+        <value>在文件管理器中打开数据库…</value>
+    </data>
+    <data name="WaveformPlaceholder" xml:space="preserve">
+        <value>波形预览即将上线</value>
+    </data>
+    <data name="InfoSection" xml:space="preserve">
+        <value>技术信息</value>
+    </data>
+    <data name="BwfMetadataSection" xml:space="preserve">
+        <value>BWF/iXML 元数据</value>
+    </data>
+    <data name="ArtworkSection" xml:space="preserve">
+        <value>封面图</value>
+    </data>
+    <data name="DirectorySection" xml:space="preserve">
+        <value>目录</value>
+    </data>
+    <data name="FileSizeLabel" xml:space="preserve">
+        <value>文件大小: </value>
+    </data>
+    <data name="FormatLabel" xml:space="preserve">
+        <value>格式: </value>
+    </data>
+    <data name="NoArtwork" xml:space="preserve">
+        <value>无封面图</value>
+    </data>
+    <data name="AddTagTooltip" xml:space="preserve">
+        <value>添加标签</value>
+    </data>
+    <data name="SortByName" xml:space="preserve">
+        <value>按名称排序</value>
+    </data>
+    <data name="SortByDuration" xml:space="preserve">
+        <value>按时长排序</value>
+    </data>
+    <data name="FilterAll" xml:space="preserve">
+        <value>全部</value>
+    </data>
+    <data name="SearchFilesAndTags" xml:space="preserve">
+        <value>搜索文件、标签...</value>
+    </data>
+    <data name="ClearSearch" xml:space="preserve">
+        <value>清除搜索</value>
+    </data>
+    <data name="ResultStringSingle" xml:space="preserve">
+        <value>{0}个结果</value>
+    </data>
+    <data name="ResultStringPlural" xml:space="preserve">
+        <value>{0}个结果</value>
+    </data>
+    <data name="DurationTitle" xml:space="preserve">
+        <value>时长</value>
+    </data>
+    <data name="SampleRateTitle" xml:space="preserve">
+        <value>采样率</value>
+    </data>
+    <data name="FileString" xml:space="preserve">
+        <value>文件</value>
+    </data>
+    <data name="ChannelTitle" xml:space="preserve">
+        <value>声道</value>
+    </data>
+    <data name="CategoryLabel" xml:space="preserve">
+        <value>分类：</value>
+    </data>
+    <data name="Originator" xml:space="preserve">
+        <value>来源</value>
+    </data>
+    <data name="Scene" xml:space="preserve">
+        <value>场次</value>
+    </data>
+    <data name="Take" xml:space="preserve">
+        <value>条次</value>
+    </data>
+    <data name="NothingFoundHint" xml:space="preserve">
+        <value>没有找到符合要求的资产 : (</value>
+    </data>
+    <data name="Tag" xml:space="preserve">
+        <value>标签</value>
+    </data>
+    <data name="TagName" xml:space="preserve">
+        <value>标签名...</value>
+    </data>
+    <data name="LoadingFromDisk" xml:space="preserve">
+        <value>读取中…</value>
+    </data>
+    <data name="FilterAndMode" xml:space="preserve">
+        <value>“且”筛选</value>
+    </data>
+    <data name="FilterOrMode" xml:space="preserve">
+        <value>“或”筛选</value>
+    </data>
+    <data name="AddField" xml:space="preserve">
+        <value>+ 添加字段</value>
+    </data>
+    <data name="NoHiddenFields" xml:space="preserve">
+        <value>无可添加的字段</value>
+    </data>
+    <data name="Yes" xml:space="preserve">
+        <value>是</value>
+    </data>
+    <data name="No" xml:space="preserve">
+        <value>否</value>
+    </data>
+    <!-- 分组标题 -->
+    <data name="GroupCategory" xml:space="preserve">
+        <value>分类与风格</value>
+    </data>
+    <data name="GroupPersonnel" xml:space="preserve">
+        <value>人员</value>
+    </data>
+    <data name="GroupRecording" xml:space="preserve">
+        <value>录制信息</value>
+    </data>
+    <data name="GroupWork" xml:space="preserve">
+        <value>作品结构</value>
+    </data>
+    <data name="GroupStatus" xml:space="preserve">
+        <value>状态标记</value>
+    </data>
+    <data name="GroupNotes" xml:space="preserve">
+        <value>备注</value>
+    </data>
+    <data name="GroupUser" xml:space="preserve">
+        <value>用户自定义</value>
+    </data>
+    <!-- Tech Info 字段标签 -->
+    <data name="DateAddedColon" xml:space="preserve">
+        <value>添加日期: </value>
+    </data>
+    <data name="LastWriteTime" xml:space="preserve">
+        <value>修改日期: </value>
+    </data>
+    <data name="CreationTime" xml:space="preserve">
+        <value>创建时间: </value>
+    </data>
+    <!-- BWF 字段标签 -->
+    <data name="Bpm" xml:space="preserve">
+        <value>速度</value>
+    </data>
+    <data name="FrameRate" xml:space="preserve">
+        <value>帧率</value>
+    </data>
+    <data name="Timecode" xml:space="preserve">
+        <value>时间码</value>
+    </data>
+    <data name="CatId" xml:space="preserve">
+        <value>分类ID</value>
+    </data>
+    <data name="CategoryFull" xml:space="preserve">
+        <value>完整分类</value>
+    </data>
+    <data name="Genre" xml:space="preserve">
+        <value>流派</value>
+    </data>
+    <data name="Style" xml:space="preserve">
+        <value>风格</value>
+    </data>
+    <data name="Mood" xml:space="preserve">
+        <value>情绪</value>
+    </data>
+    <data name="Keywords" xml:space="preserve">
+        <value>关键词</value>
+    </data>
+    <data name="Artist" xml:space="preserve">
+        <value>艺术家</value>
+    </data>
+    <data name="Composer" xml:space="preserve">
+        <value>作曲者</value>
+    </data>
+    <data name="Designer" xml:space="preserve">
+        <value>设计师</value>
+    </data>
+    <data name="Recordist" xml:space="preserve">
+        <value>录音师</value>
+    </data>
+    <data name="Publisher" xml:space="preserve">
+        <value>出版商</value>
+    </data>
+    <data name="Manufacturer" xml:space="preserve">
+        <value>制造商</value>
+    </data>
+    <data name="OriginatorRef" xml:space="preserve">
+        <value>来源引用</value>
+    </data>
+    <data name="Microphone" xml:space="preserve">
+        <value>麦克风</value>
+    </data>
+    <data name="MicPerspective" xml:space="preserve">
+        <value>麦克风位置</value>
+    </data>
+    <data name="Location" xml:space="preserve">
+        <value>位置</value>
+    </data>
+    <data name="GroupField" xml:space="preserve">
+        <value>分组</value>
+    </data>
+    <data name="Markers" xml:space="preserve">
+        <value>标记点</value>
+    </data>
+    <data name="ChannelLayout" xml:space="preserve">
+        <value>声道配置</value>
+    </data>
+    <data name="FxName" xml:space="preserve">
+        <value>音效名称</value>
+    </data>
+    <data name="Copyright" xml:space="preserve">
+        <value>版权</value>
+    </data>
+    <data name="CodingHistory" xml:space="preserve">
+        <value>编码历史</value>
+    </data>
+    <data name="ProjectName" xml:space="preserve">
+        <value>项目名称</value>
+    </data>
+    <data name="Library" xml:space="preserve">
+        <value>音频库</value>
+    </data>
+    <data name="CdTitle" xml:space="preserve">
+        <value>CD标题</value>
+    </data>
+    <data name="TrackTitle" xml:space="preserve">
+        <value>轨道标题</value>
+    </data>
+    <data name="TrackNumber" xml:space="preserve">
+        <value>轨号</value>
+    </data>
+    <data name="DiskNumber" xml:space="preserve">
+        <value>盘号</value>
+    </data>
+    <data name="Episode" xml:space="preserve">
+        <value>片段</value>
+    </data>
+    <data name="Tape" xml:space="preserve">
+        <value>磁带</value>
+    </data>
+    <data name="CueNumber" xml:space="preserve">
+        <value>提示号</value>
+    </data>
+    <data name="SyncPoint" xml:space="preserve">
+        <value>同步点</value>
+    </data>
+    <data name="ReleaseDate" xml:space="preserve">
+        <value>发布日期</value>
+    </data>
+    <data name="TrackYear" xml:space="preserve">
+        <value>年份</value>
+    </data>
+    <data name="IsEdited" xml:space="preserve">
+        <value>已编辑</value>
+    </data>
+    <data name="IsSplit" xml:space="preserve">
+        <value>已分割</value>
+    </data>
+    <data name="Comments" xml:space="preserve">
+        <value>注释</value>
+    </data>
+    <data name="User1" xml:space="preserve">
+        <value>自定义1</value>
+    </data>
+    <data name="User2" xml:space="preserve">
+        <value>自定义2</value>
+    </data>
+    <data name="User3" xml:space="preserve">
+        <value>自定义3</value>
+    </data>
+    <data name="User4" xml:space="preserve">
+        <value>自定义4</value>
+    </data>
+    <data name="User5" xml:space="preserve">
+        <value>自定义5</value>
+    </data>
+    <data name="User6" xml:space="preserve">
+        <value>自定义6</value>
+    </data>
+    <data name="User7" xml:space="preserve">
+        <value>自定义7</value>
+    </data>
+    <data name="User8" xml:space="preserve">
+        <value>自定义8</value>
+    </data>
+    <data name="DateAdded" xml:space="preserve">
+        <value>添加日期</value>
+    </data>
+    <data name="Name" xml:space="preserve">
+        <value>名称</value>
+    </data>
+    <data name="Channels" xml:space="preserve">
+        <value>声道数</value>
+    </data>
+    <data name="Type" xml:space="preserve">
+        <value>格式</value>
+    </data>
+    <data name="BackgroundTasks" xml:space="preserve">
+        <value>后台任务</value>
+    </data>
+    <data name="ScanFolderBrief" xml:space="preserve">
+        <value>正在扫描“{0}”…</value>
+    </data>
+    <data name="ScanQueued" xml:space="preserve">
+        <value>等待其他任务完成…</value>
+    </data>
+    <data name="NoBackgroundTasks" xml:space="preserve">
+        <value>当前没有后台任务</value>
+    </data>
+    <data name="Cancel" xml:space="preserve">
+        <value>取消</value>
+    </data>
+    <data name="ScanCompleteTitle" xml:space="preserve">
+        <value>扫描完成</value>
+    </data>
+    <data name="ScanAddedOnly" xml:space="preserve">
+        <value>已添加 {0:N0} 个音频资源。</value>
+    </data>
+    <data name="ScanSkippedTitle" xml:space="preserve">
+        <value>扫描完成，但有文件被跳过</value>
+    </data>
+    <data name="ScanResultCounts" xml:space="preserve">
+        <value>新增 {0:N0}，跳过 {1:N0}</value>
+    </data>
+    <data name="ScanFailedTitle" xml:space="preserve">
+        <value>扫描失败</value>
+    </data>
+    <data name="ScanFailedDetail" xml:space="preserve">
+        <value>原因：{0}</value>
+    </data>
+    <data name="AudioEngineNotAvailable" xml:space="preserve">
+        <value>音频系统不可用</value>
+    </data>
+    <data name="UnknownReason" xml:space="preserve">
+        <value>未处理的原因</value>
+    </data>
+    <data name="Settings" xml:space="preserve">
+        <value>设置</value>
+    </data>
+    <data name="SettingsPlaceholder" xml:space="preserve">
+        <value>设置窗口。</value>
+    </data>
+    <data name="MenuDebug" xml:space="preserve">
+        <value>调试</value>
+    </data>
+    <data name="MenuShowSuccessToast" xml:space="preserve">
+        <value>弹出成功提示</value>
+    </data>
+    <data name="MenuShowWarningToast" xml:space="preserve">
+        <value>弹出警告提示</value>
+    </data>
+    <data name="MenuShowErrorToast" xml:space="preserve">
+        <value>弹出错误提示</value>
+    </data>
+    <data name="ToastSuccessTitle" xml:space="preserve">
+        <value>成功</value>
+    </data>
+    <data name="ToastWarningTitle" xml:space="preserve">
+        <value>警告</value>
+    </data>
+    <data name="ToastErrorTitle" xml:space="preserve">
+        <value>错误</value>
+    </data>
+    <data name="ToastSampleMessage" xml:space="preserve">
+        <value>这是一条示例提示</value>
+    </data>
+    <data name="AudioUnavailableDisabled" xml:space="preserve">
+        <value>音频输出已被环境变量 {0} 禁用</value>
+    </data>
+    <data name="AudioUnavailablePlatform" xml:space="preserve">
+        <value>当前平台（{0}）没有提供音频原生库</value>
+    </data>
+    <data name="AudioUnavailableNativeNotFound" xml:space="preserve">
+        <value>找不到音频库。已搜索以下位置：
+{0}</value>
+    </data>
+    <data name="AudioUnavailableNativeLoadFailed" xml:space="preserve">
+        <value>音频原生库加载失败：{0}</value>
+    </data>
+    <data name="AudioUnavailableDeviceInit" xml:space="preserve">
+        <value>音频设备初始化失败（错误码：{0}）</value>
+    </data>
+    <data name="AudioUnavailableAlreadyInitialized" xml:space="preserve">
+        <value>音频引擎已被其他模块初始化，进程内只允许一个实例</value>
+    </data>
+    <data name="AudioUnavailableUnexpected" xml:space="preserve">
+        <value>音频引擎初始化异常：{0}</value>
+    </data>
+    <data name="AudioUnavailableQuarantineHint" xml:space="preserve">
+        <value>提示：文件存在但无法加载时，可能是 macOS 拦截了该文件；可执行 xattr -c 清除隔离属性后重启应用。</value>
+    </data>
+</root>

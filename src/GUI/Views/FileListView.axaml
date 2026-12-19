@@ -1,0 +1,381 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GUI.ViewModels"
+             xmlns:core="using:OCES.Resonance.Core"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:converters="using:GUI.Converters"
+             xmlns:l10n="using:GUI.Converters"
+             xmlns:local="using:GUI"
+             xmlns:behaviors="using:GUI.Behaviors"
+             xmlns:icons="using:GUI.Converters"
+             xmlns:sys="using:System"
+             mc:Ignorable="d"
+             x:Class="GUI.Views.FileListView"
+             x:DataType="vm:FileListViewModel">
+    <Design.DataContext>
+        <vm:FileListViewModel/>
+    </Design.DataContext>
+
+    <UserControl.Resources>
+        <converters:DurationShortConverter x:Key="DurShort"/>
+        <converters:SampleRateFormatConverter x:Key="SampleRateFmt"/>
+        <converters:ChannelsFormatConverter x:Key="ChannelsFmt"/>
+        <converters:RatingToStarsListConverter x:Key="RatingStars"/>
+        <converters:StringToListConverter x:Key="StringToList"/>
+        <converters:InverseBoolConverter x:Key="InverseBool"/>
+        <converters:TagColorConverter x:Key="TagBg"/>
+        <converters:TagColorConverter x:Key="TagFg"/>
+        <converters:TagColorConverter x:Key="TagBorder"/>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <!-- 分段 RadioButton：去掉默认圆圈，仅保留内容 -->
+        <Style Selector="RadioButton.seg">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Background="{TemplateBinding Background}"
+                                      BorderBrush="{TemplateBinding BorderBrush}"
+                                      BorderThickness="{TemplateBinding BorderThickness}"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      Padding="{TemplateBinding Padding}"
+                                      Content="{TemplateBinding Content}"
+                                      HorizontalContentAlignment="Center"
+                                      VerticalContentAlignment="Center"/>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariantBrush}"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="FontSize" Value="10"/>
+        </Style>
+        <!-- 选中态：实色背景 + 对比文字 -->
+        <Style Selector="RadioButton.seg:checked">
+            <Setter Property="Background" Value="{DynamicResource PrimaryContainerBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/>
+        </Style>
+        <!-- 未选中悬浮态 -->
+        <Style Selector="RadioButton.seg:pointerover:not(:checked)">
+            <Setter Property="Background" Value="{DynamicResource SecondaryPaleBrush}"/>
+        </Style>
+
+        <!-- Filter bar 下拉 chip（对齐 Mockup：小 chip、mono 字体、激活时 primary） -->
+        <Style Selector="ComboBox.filter-chip">
+            <!-- Fluent 主题默认 MinHeight=32（ComboBoxMinHeight 资源），必须覆盖为 0 否则 Height 无效 -->
+            <Setter Property="MinHeight" Value="20"/>
+            <Setter Property="MaxHeight" Value="17"/>
+            <Setter Property="MinWidth" Value="52"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="CornerRadius" Value="2"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFontFamily}"/>
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceBrush}"/>
+        </Style>
+        <Style Selector="ComboBox.filter-chip.active">
+            <Setter Property="BorderBrush" Value="{DynamicResource Primary30Brush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+        <Style Selector="ComboBox.filter-chip:pointerover">
+            <Setter Property="BorderBrush" Value="{DynamicResource OutlineBrush}"/>
+        </Style>
+
+        <!-- DataGrid 表头：small-caps 风格 -->
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="FontFamily" Value="{DynamicResource UiFontSemiBoldFamily}"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariantBrush}"/>
+            <Setter Property="LetterSpacing" Value="0.05"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceContainerBrush}"/>
+        </Style>
+
+        <!-- DataGrid 行：28px、mono 数据字体 -->
+        <Style Selector="DataGridRow">
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="MaxHeight" Value="28"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFontFamily}"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+        <!-- 选中行：primary-container/10 背景 + 文字转 primary（对齐 Mockup） -->
+        <Style Selector="DataGridRow:selected">
+            <Setter Property="Background" Value="{DynamicResource PrimaryContainerDimBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+        <Style Selector="DataGridRow:selected TextBlock.row-icon">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+        <Style Selector="DataGridRow:selected Border.row-chip">
+            <Setter Property="Background" Value="{DynamicResource PrimaryPaleBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Primary30Brush}"/>
+        </Style>
+        <Style Selector="DataGridRow:selected Border.row-chip TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+        <!-- 选中行星星：转 primary（覆盖未选中态的颜色） -->
+        <Style Selector="DataGridRow:selected TextBlock.star-filled">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+        <Style Selector="DataGridRow:selected TextBlock.star-empty">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Filter Bar（32px，对齐 Mockup：结果数 | 分隔线 | Dur/SR 下拉 | 筛选控件 | Sort） -->
+        <Border Grid.Row="0" Height="32" Padding="8,0"
+                BorderBrush="{DynamicResource OutlineVariantBrush}"
+                Background="{DynamicResource SurfaceContainerBrush}"
+                BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                <!-- 结果计数 -->
+                <TextBlock Grid.Column="0" Text="{Binding ResultString}"
+                           FontSize="10" FontFamily="{DynamicResource MonoFontMediumFamily}"
+                           Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                           VerticalAlignment="Center"/>
+                <!-- 竖分隔线 -->
+                <Border Grid.Column="1" Width="1" Height="16" Margin="8,0"
+                        Background="{DynamicResource OutlineVariantLightBrush}"
+                        VerticalAlignment="Center"/>
+
+                <!-- 筛选区 -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"
+                            VerticalAlignment="Center" Margin="0,0,8,0">
+                    <!-- SR 下拉 -->
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Classes="smallcaps" Text="{l10n:Localize SampleRateLabel}" VerticalAlignment="Center"/>
+                        <ComboBox Classes="filter-chip"
+                                  ItemsSource="{Binding SampleRateFilterOptions}"
+                                  SelectedItem="{Binding SelectedSampleRateFilter}"
+                                  Classes.active="{Binding SelectedSampleRateFilter, Converter={x:Static converters:ValueConverters.HasValue}}"
+                                  HorizontalAlignment="Left">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SampleRateFilterOption">
+                                    <TextBlock Text="{Binding Display}" FontSize="11"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- AND/OR 分段按钮：仅有标签筛选时显示 -->
+                    <Border IsVisible="{Binding HasTagFilters}"
+                            CornerRadius="4" BorderBrush="{DynamicResource OutlineVariantBrush}"
+                            BorderThickness="1" Padding="0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Content="{l10n:Localize FilterAndMode}"
+                                         IsChecked="{Binding IsOrFilterMode, Converter={StaticResource InverseBool}}"
+                                         GroupName="FilterTagMode" Classes="seg"
+                                         CornerRadius="4,0,0,4"/>
+                            <RadioButton Content="{l10n:Localize FilterOrMode}"
+                                         IsChecked="{Binding IsOrFilterMode}"
+                                         GroupName="FilterTagMode" Classes="seg"
+                                         CornerRadius="0,4,4,0"/>
+                        </StackPanel>
+                    </Border>
+                    <!-- 显示使用了哪些标签进行筛选 -->
+                    <ItemsControl ItemsSource="{Binding ActiveFilterChips}"
+                                  IsVisible="{Binding HasActiveFilterChips}"
+                                  VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FilterChip">
+                                <Button Command="{Binding $parent[ItemsControl].((vm:FileListViewModel)DataContext).RemoveFilterChipCommand}"
+                                        CommandParameter="{Binding}"
+                                        Cursor="Hand" Margin="2,0"
+                                        Background="{Binding Name, Converter={StaticResource TagBg}, ConverterParameter=Background}"
+                                        BorderBrush="{Binding Name, Converter={StaticResource TagBorder}, ConverterParameter=Border}"
+                                        BorderThickness="1" CornerRadius="2" Padding="6,2">
+                                    <TextBlock Text="{Binding Name, Converter={x:Static converters:ValueConverters.ToUpper}}"
+                                               FontSize="10" FontFamily="{DynamicResource MonoFontFamily}"
+                                               Foreground="{Binding Name, Converter={StaticResource TagFg}, ConverterParameter=Foreground}"
+                                               LetterSpacing="0.1" Padding="0,2,0,0"/>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- 全部文件按钮：有任何筛选条件时显示 -->
+                    <Button Content="{l10n:Localize ClearFilters}"
+                            FontSize="11"
+                            Command="{Binding ResetFiltersCommand}"
+                            IsVisible="{Binding HasActiveFilters}"
+                            VerticalAlignment="Center" Padding="6,2"/>
+                </StackPanel>
+
+                <!-- Sort 按钮 -->
+                <Button Grid.Column="3" Background="Transparent" BorderThickness="0"
+                        Padding="4,0" Cursor="Hand" VerticalAlignment="Center">
+                    <Button.Flyout>
+                        <MenuFlyout ItemsSource="{Binding SortDisplayOptions}">
+                            <MenuFlyout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SortOption">
+                                    <MenuItem Header="{Binding Display}" Tag="{Binding Key}"
+                                              Click="OnSortMenuItemClick"/>
+                                </DataTemplate>
+                            </MenuFlyout.ItemTemplate>
+                        </MenuFlyout>
+                    </Button.Flyout>
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <!-- key:SortByField -->
+                        <TextBlock Classes="smallcaps" Text="{Binding SortDisplay}"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="{icons:Icon SwapVert}" FontFamily="{icons:IconFont SwapVert}"
+                                   FontSize="14" Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- DataGrid -->
+        <Grid Grid.Row="1">
+            <TextBlock Text="{Binding EmptyResultString}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                       FontSize="14"
+                       IsVisible="{Binding IsEmptyResultVisible}"/>
+
+            <DataGrid x:Name="FileDataGrid"
+                      ItemsSource="{Binding Files}"
+                      SelectedItem="{Binding SelectedFile}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      GridLinesVisibility="Horizontal"
+                      CanUserResizeColumns="True"
+                      behaviors:DataGridColumnSyncBehavior.IsEnabled="True">
+                <DataGrid.Columns>
+                    <!-- Filename：audio 图标 + 单行文件名 -->
+                    <DataGridTemplateColumn Header="{l10n:Localize FileString}" Width="320" CanUserResize="True"
+                                            local:AttachProperties.ColumnId="Filename">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="core:AudioFileMeta">
+                                <StackPanel Orientation="Horizontal" Spacing="6" Margin="6,0"
+                                            VerticalAlignment="Center"
+                                            ToolTip.Tip="{Binding Directory}">
+                                    <TextBlock Classes="row-icon" Text="{icons:Icon AudioFile}"
+                                               FontFamily="{icons:IconFont AudioFile}" FontSize="14"
+                                               Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Filename}" FontSize="11"
+                                               FontFamily="{DynamicResource MonoFontFamily}"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Dur：右对齐 mono -->
+                    <DataGridTemplateColumn Header="{l10n:Localize DurationTitle}" Width="56" CanUserResize="True"
+                                            local:AttachProperties.ColumnId="Duration">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="core:AudioFileMeta">
+                                <TextBlock Text="{Binding Duration, Converter={StaticResource DurShort}}"
+                                           TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- SR：右对齐 mono -->
+                    <DataGridTemplateColumn Header="{l10n:Localize SampleRateTitle}" Width="70" CanUserResize="True"
+                                            local:AttachProperties.ColumnId="SampleRate">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="core:AudioFileMeta">
+                                <TextBlock Text="{Binding SampleRate, Converter={StaticResource SampleRateFmt}}"
+                                           TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Ch：右对齐 mono -->
+                    <DataGridTemplateColumn Header="{l10n:Localize ChannelTitle}" Width="56" CanUserResize="True"
+                                            local:AttachProperties.ColumnId="Channels">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="core:AudioFileMeta">
+                                <TextBlock Text="{Binding Channels, Converter={StaticResource ChannelsFmt}}"
+                                           TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Rating：5 个星图标（filled=secondary，选中行=primary） -->
+                    <DataGridTemplateColumn Header="{l10n:Localize Rating}" Width="100" CanUserResize="False"
+                                            local:AttachProperties.ColumnId="Rating">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="core:AudioFileMeta">
+                                <ItemsControl ItemsSource="{Binding Rating, Converter={StaticResource RatingStars}}"
+                                              Margin="2,0" VerticalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" Spacing="1"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="sys:Boolean">
+                                            <Grid>
+                                                <TextBlock Classes="star-filled" Text="{icons:Icon StarFilled}"
+                                                           FontFamily="{icons:IconFont StarFilled}" FontSize="12"
+                                                           Foreground="{DynamicResource SecondaryBrush}"
+                                                           IsVisible="{Binding}"/>
+                                                <TextBlock Classes="star-empty" Text="{icons:Icon Star}"
+                                                           FontFamily="{icons:IconFont Star}" FontSize="12"
+                                                           Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                                           IsVisible="{Binding Converter={StaticResource InverseBool}}"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Tags：小 chip 列表 -->
+                    <DataGridTemplateColumn Header="{l10n:Localize Tags}" Width="*" CanUserResize="True"
+                                            local:AttachProperties.ColumnId="Tags">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="core:AudioFileMeta">
+                                <ItemsControl ItemsSource="{Binding Tags, Converter={StaticResource StringToList}}"
+                                              VerticalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="sys:String">
+                                            <Border Classes="row-chip"
+                                                    Background="{DynamicResource SurfaceContainerHighBrush}"
+                                                    BorderBrush="{DynamicResource OutlineVariantBrush}"
+                                                    BorderThickness="1" CornerRadius="2"
+                                                    Padding="4,0" Margin="1,1"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Converter={x:Static converters:ValueConverters.ToUpper}}"
+                                                           FontSize="9" FontFamily="{DynamicResource MonoFontFamily}"
+                                                           Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                                                           LetterSpacing="0.1" Padding="0,1,0,0"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <ProgressBar IsVisible="{Binding IsLoading}"
+                         IsIndeterminate="{Binding IsLoading}"
+                         VerticalAlignment="Top"/>
+        </Grid>
+    </Grid>
+</UserControl>
